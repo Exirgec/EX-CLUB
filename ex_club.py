@@ -1,56 +1,62 @@
-"""EX CLUB by EXIR | v0.1.0 | One for All, All for One."""
+"""EX CLUB by EXIR. Don't touch me, just hug me."""
 import json
+import os
 import sqlite3
+import urllib.request
 import uuid
 
 class Conductor:
-    def __init__(self, path="ex_club.sqlite"):
- self.db = sqlite3.connect(path)
- self.db.execute("CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, agent TEXT, skill TEXT, status TEXT, result TEXT)")
- self.agents = {}
+    def __init__(self, path=':memory:'):
+        self.db = sqlite3.connect(path)
+        self.db.execute('CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, agent TEXT, status TEXT, result TEXT)')
+        self.agents = {}
 
-    def register(self, name, skills, handler):
- self.agents[ ame] = (set(skills), handler)
+    def register(self, agent, handler):
+        self.agents[agent] = handler
 
-    def conduct(self, mission, score):
-        """Execute an explicit score of (agent, skill) pairs in order."""
-        if not score:
-            raise ValueError("empty score")
-        for ame, skill in score:
-            if ame not in self.agents or skill not in self.agents[ ame][0]:
-                raise PermissionError("unregistered agent or skill")
- correlation = str(uuid.uuid4())
- receipts = []
-        current = mission
-        for index, ( ame, skill) in enumerate(score):
- jid = correlation + ":" + str(index)
-            with self.db:
- self.db.execute("INSERT INTO receipts VALUES (?, ?, ?, ?, ?)", (jid, name, skill, "RUNNING", None))
+    def conduct(self, task, score):
+        if not score or any(a not in self.agents for a in score):
+            raise ValueError('Unknown agent or empty score')
+        mission = str(uuid.uuid4())
+        receipts = []
+        for i, agent in enumerate(score):
+            job = f'{mission}:{i}'
             try:
- current = self.agents[ ame][1](skill, current)
- encoded = json.dumps(current, ensure_ascii=False)
- status = "DONE"
+                task = self.agents[agent](task)
+                output = json.dumps(task, ensure_ascii=False)
+                status = 'DONE'
             except Exception:
- encoded = json.dumps({"error": "handler failed"})
- status = "FAILED"
+                output = json.dumps({'error': 'Agent failed'})
+                status = 'FAILED'
             with self.db:
- self.db.execute("UPDATE receipts SET status=?, result=? WHERE id=?", (status, encoded, jid))
- receipts.append({"job_id": jid, "agent": name, "skill": skill, "status": status})
-            if status == "FAILED":
-                return {"correlation_id": correlation, "status": status, "receipts": receipts}
-        return {"correlation_id": correlation, "status": "DONE", "receipts": receipts, "output": current}
+                self.db.execute('INSERT INTO receipts VALUES (?,?,?,?)', (job, agent, status, output))
+            receipts.append({'id': job, 'agent': agent, 'status': status})
+            if status == 'FAILED':
+                return {'status': status, 'receipts': receipts}
+        return {'status': 'DONE', 'receipts': receipts, 'output': task}
 
     def close(self):
- self.db.close()
+        self.db.close()
+
+def compatible_agent(url, model, key_env=None):
+    """OpenAI-compatible endpoint, configured by operator; no tools or secrets in prompts."""
+    def call(task):
+        headers = {'Content-Type': 'application/json'}
+        if key_env:
+            headers['Authorization'] = 'Bearer ' + os.environ[key_env]
+        payload = {'model': model, 'messages': [{'role': 'user', 'content': json.dumps(task, ensure_ascii=False)}]}
+        req = urllib.request.Request(url, json.dumps(payload).encode(), headers)
+        with urllib.request.urlopen(req, timeout=60) as response:
+            return json.load(response)['choices'][0]['message']['content']
+    return call
 
 def demo():
- c = Conductor(":memory:")
- c.register("Gemini-mock", ["design"], lambda s, p: {"proposal": p})
- c.register("Claude-mock", ["review"], lambda s, p: {"reviewed": p})
- result = c.conduct("synthetic mission", [("Gemini-mock", "design"), ("Claude-mock", "review")])
-    assert result["status"] == "DONE" and len(result["receipts"]) == 2
-    print(json.dumps({"mode": "MOCK_ONLY", **result}, indent=2))
- c.close()
+    c = Conductor()
+    c.register('design-demo', lambda task: {'design': task})
+    c.register('review-demo', lambda task: {'reviewed': task})
+    result = c.conduct('Synthetic mission', ['design-demo', 'review-demo'])
+    c.close()
+    return {'mode': 'MOCK_ONLY', **result}
 
-if __name__ == "__main__":
-    demo()
+if __name__ == '__main__':
+    print(json.dumps(demo(), indent=2))
