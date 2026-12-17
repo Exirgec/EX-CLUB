@@ -1,0 +1,20 @@
+name: Relay Models preflight
+on:
+  push:
+    branches: [ex-phoenix]
+    paths: ['.github/workflows/relay-models-preflight.yml']
+permissions:
+  contents: read
+  models: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check catalog only (no inference or billing changes)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/json' https://models.github.ai/catalog/models -o /tmp/catalog.json
+          python3 -c 'import json; x=json.load(open("/tmp/catalog.json")); assert isinstance(x,list) and x; print("Catalog accessible; models:",len(x))'
+          echo 'Catalog access does not establish free inference entitlement.'
