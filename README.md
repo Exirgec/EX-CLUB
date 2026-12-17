@@ -16,6 +16,14 @@ Run with Python 3: python ex_club.py
 
 EXIR believes that lasting competitive advantage comes from creativity and continuous innovation, not fear of imitation. EX CLUB is open source for companies and communities that welcome collaboration, develop every day, and are not afraid of others learning from or copying their code. We share the code; we keep creating.
 
+### Technological Social Responsibility — from Pop Sugar to Pop Honey
+
+EXIR develops EX CLUB by solving its own real operational problems, drawing inspiration from open-source initiatives such as Jack Dorsey's Block without claiming affiliation or equivalence. EXIR is the first reference case: research, experiments, successes, failures and reusable tools are documented with verifiable evidence. We freely share our own knowledge, experience and open-source tools with Pop Sugars who choose to grow into Pop Honeys and create value for others. This is technological social responsibility, not a membership-fee business model. EX CLUB provides tools, PANI CLUB cultivates ethical agency and self-esteem, and EXIR.ME provides a path toward economic value creation. Free sharing does not imply that third-party infrastructure is free, or authorize disclosure of protected information. We are not Unicorns. We are Simorgh.
+
+### مسئولیت اجتماعی فناوری — از پاپ‌شوگر تا پاپ‌هانی
+
+اکسیر با حل مسائل واقعی خود و با الهام از ابتکارهای متن‌باز مانند بلوک جک دورسی، باشگاه اکسیر را توسعه می‌دهد؛ بدون ادعای وابستگی یا هم‌ارزی با آن شرکت. اکسیر نخستین نمونه مرجع است و پژوهش‌ها، آزمایش‌ها، موفقیت‌ها، شکست‌ها و ابزارهای قابل استفاده مجدد را با شاهد ثبت می‌کند. دانش، تجربه و ابزارهای متن‌باز خود را رایگان در اختیار پاپ‌شوگرهایی قرار می‌دهیم که در مسیر پاپ‌هانی شدن و خلق ارزش برای دیگران قدم برمی‌دارند. این مسئولیت اجتماعی فناوری است، نه مدل درآمدی مبتنی بر حق عضویت. EX CLUB ابزار، PANI CLUB پرورش اختیار اخلاقی و عزت‌نفس، و EXIR.ME مسیر خلق ارزش اقتصادی را فراهم می‌کنند. اشتراک رایگان به معنای رایگان بودن زیرساخت اشخاص ثالث یا مجوز افشای اطلاعات حفاظت‌شده نیست. ما اسب تک‌شاخ نیستیم؛ ما سیمرغ هستیم.
+
 Integration roadmap: OpenAI/Codex, Google Gemini, Anthropic Claude, xAI Grok, Microsoft Copilot, DeepSeek, Mistral, local models, Goose, Berd, Block Agent Skills, MCP tools and ACP/A2A agents. The register interface accepts Python callbacks today; network adapters and protocol bridges are not yet implemented or connected. Never place API keys in source. Provider usage may incur charges. Production execution requires explicit authorization.
 
 MIT license. Built by EXIR.
