@@ -19,3 +19,11 @@ EXIR believes that lasting competitive advantage comes from creativity and conti
 Integration roadmap: OpenAI/Codex, Google Gemini, Anthropic Claude, xAI Grok, Microsoft Copilot, DeepSeek, Mistral, local models, Goose, Berd, Block Agent Skills, MCP tools and ACP/A2A agents. The register interface accepts Python callbacks today; network adapters and protocol bridges are not yet implemented or connected. Never place API keys in source. Provider usage may incur charges. Production execution requires explicit authorization.
 
 MIT license. Built by EXIR.
+
+## EX Officer — operational workflow (2026-12-17)
+
+EX Officer is EXIR's first operational consumer of EX CLUB, not a separate platform. It turns approved objectives into scoped missions, selects existing skills and available agents via EX Connect, dispatches work, verifies receipts, recovers interrupted safe jobs, escalates uncertain external effects, and records evidence in durable memory. Human governance retains final decisions. The annual execution book records actual evidence; the next-year book records objectives and variance.
+
+Onboarding order (GPTi proposal): GPTi and GitHub Copilot first, Groki independent audit, Gogoli durable registry, Eighti connectivity, Worki execution, Pani product/content, then remaining roster members. Each agent must demonstrate scoped access, independently authenticated invocation, actual receipt and recovery; names alone do not establish availability. GitHub Copilot's candidate commit ce2c71aa70379822c835c95670f933eb93d93bfd exists and includes Copilot co-authorship. Its session was human-started; autonomous invocation and the two independent RELAY-001 receipts remain unproven. See issues #10 and #11. No production or main merge is authorized by this document.
+
+EXIR is the reference implementation for open-source social responsibility and enduring intelligence. Publish reproducible evidence, not private data or unverified claims. Reuse the same workflow for SMEs after validation.
