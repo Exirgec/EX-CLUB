@@ -5,6 +5,7 @@ import json
 from phoenix.engine import Queue
 
 from skills.catalog import validate
+from runtime.recovery import recover
 
 def execute(payload):
     payload = validate(payload)
@@ -17,6 +18,7 @@ def execute(payload):
     raise ValueError("Unregistered handler")
 
 def run_once(queue):
+    recover(queue)
     job = queue.claim()
     if job is None:
         return False
