@@ -1,0 +1,19 @@
+name: EX ZERO Batch
+on:
+  push:
+    branches: [ex-phoenix]
+    paths: ['runtime/**', '.github/workflows/zero-batch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ex-zero-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s runtime -p 'test_*.py' -v
+      - run: python3 -m phoenix.worker --db /tmp/ex-zero.sqlite3 --health
