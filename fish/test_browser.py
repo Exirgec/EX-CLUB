@@ -14,9 +14,9 @@ class FishTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             read_page("https://example.org", ["https://example.com"])
     def test_live_read(self):
-        result = read_page("https://example.com", ["https://example.com"])
+        result = read_page("https://raw.githubusercontent.com/Exirgec/EX-CLUB/ex-phoenix/fish/README.md", ["https://raw.githubusercontent.com"])
         self.assertEqual(result["status"], 200)
-        self.assertIn("Example Domain", result["text"])
+        self.assertIn("EX Fish", result["text"])
 
 if __name__ == "__main__":
     unittest.main()
