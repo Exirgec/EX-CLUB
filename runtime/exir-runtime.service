@@ -1,0 +1,17 @@
+[Unit]
+Description=EXIR local Phoenix runtime
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/EX-CLUB
+ExecStart=/usr/bin/python3 -m runtime.service --db %h/.local/state/exir/phoenix.sqlite3
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
