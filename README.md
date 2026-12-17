@@ -55,3 +55,24 @@ From Persian roots to a shared Canadian future. We were cast from the paradise o
 **موجیم که آسودگی ما عدم ماست.**
 
 Chair directive: integrate this shared identity into EXIR, EX PROTOCOL, EX CLUB, EX Officer, the relevant existing chapters of the 19-chapter book, and the nightly diary on Medium and EXIR.FUN. English first, Persian second. Preserve chapter text and increment each affected chapter version; no appendices. This repository record does not establish that other destinations have been updated.
+
+## EX CLUB — shared technology across EXIR domains
+
+Proposed integration architecture, based on EXIR Book Chapter 2 (https://docs.google.com/document/d/18blX-5xW4MN95AWRg2sejfz9kyHgWrj6_r4atHcYDwA/edit). EX CLUB supplies reusable skills, tools and authorized agent coordination to every domain; each domain retains its business ownership and specialist growth center. EX Officer coordinates missions, EX Connect and EX API provide proposed interfaces, and Gogoli records evidence. Domain responsibilities and proposed services:
+
+| Domain | Business responsibility | EX CLUB services (proposed) |
+|---|---|---|
+| EXIR.FUN | Research institute, POP/GEC/ALPHA clubs | Research, shared skills, EX2EX, CRM tools |
+| EXIR.WORLD | Trade, franchise, value chain, accelerator and incubator | ERP, franchise and growth workflows |
+| EXIRPLUS.APP | Production and quality | Production automation and fulfillment |
+| EXIR.ME | Marketplace and demand | Orders, sales, Trust Seller and campaign tools |
+| EXIR.NEWS | Media and PR | Streaming, publishing, cinema and nightly diary |
+| EXIR.INFO | Digital asset information | Provenance and NFT monitoring |
+| EXIR.CAFE | Digital rewards and competitions | Rewards and competition tools |
+| EXIR.BEAUTY | Design and personal branding | Creative tools, characters and artwork |
+| EXIR.CLOUD | Legal, contracts, finance and accounting | Contract and accounting workflows, audit |
+| EXIR.APP | Ecosystem super-app | App integration and shared APIs |
+
+CRM remains exclusively at exir.fun/popclub; other domains consume authorized services, not duplicate CRM systems. EXIR.ME subdomains Athletic, Fan and Artist and EXIR.WORLD franchise subdomain inherit their parent integration. EXIR.WORLD coordinates the growth network; each domain retains its specialist growth center. No new budget or access authority is created. Interfaces and deployment are not verified. Domain inventory is based on the inspected Chapter 2 version, not a live DNS audit.
+
+معماری پیشنهادی: EX CLUB زیرساخت مشترک فناوری ده دامنه فوق است؛ هر دامنه مأموریت و مرکز رشد تخصصی خود را حفظ می‌کند. ابزارها و مهارت‌ها مشترک‌اند، نه وابسته به نام گک‌ها. CRM فقط در POP CLUB مستقر است و سایر دامنه‌ها مصرف‌کننده مجاز آن هستند. EX Officer هماهنگی مأموریت‌ها و گوگولی ثبت شواهد و خرد ماندگار را بر عهده دارند. این نقشه به معنی اتصال فنی بالفعل یا مجوز هزینه نیست.
