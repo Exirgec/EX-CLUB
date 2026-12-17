@@ -1,0 +1,14 @@
+name: EX Business CI
+on:
+  push:
+    branches: [ex-phoenix]
+    paths: ['erp/**', 'crm/**', 'tests/test_business.py', '.github/workflows/business-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_business.py -v
