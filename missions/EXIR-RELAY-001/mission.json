@@ -1,0 +1,36 @@
+{
+  "mission_id": "EXIR-RELAY-001",
+  "version": "0.3",
+  "status": "WAITING_READY",
+  "input": "SIMORGH uses a public Git repository for mission state, independent agent schedulers for wakeup, and append-only receipts. Git hosting can fail, concurrent claims can conflict, and write approval may require a human.",
+  "step1": {
+    "agent": "Gec Claudi",
+    "task": "Identify exactly three operational risks in the input and propose one mitigation per risk. Record step1.json."
+  },
+  "step2": {
+    "agent": "Gec Musi",
+    "task": "Independently read committed step1.json, verify mission and receipt hashes, evaluate each mitigation and propose one improvement or explain why none is needed. Record step2.json. If invalid, record failure rather than inventing output."
+  },
+  "receipt_required": [
+    "mission_id",
+    "step",
+    "agent",
+    "claimed_at_utc",
+    "completed_at_utc",
+    "mission_sha256",
+    "previous_receipt_sha256",
+    "previous_receipt_commit",
+    "output",
+    "human_relay",
+    "human_approval",
+    "status"
+  ],
+  "receipt_rules": "Hash exact committed file bytes using SHA-256. Step 1 previous receipt fields null. Step 2 references exact step1 commit and hash. UTC ISO8601 timestamps. Append only; corrections use new files. Record any human intervention truthfully. Do not include secrets.",
+  "paths": {
+    "branch": "ex-phoenix",
+    "step1": "missions/EXIR-RELAY-001/step1.json",
+    "step2": "missions/EXIR-RELAY-001/step2.json"
+  },
+  "start_gate": "Both workers demonstrate independent wakeup and scoped write capability; observer confirms read access; record start UTC separately. No work before gate. 48 hours from recorded start.",
+  "audit": "Groki verifies hashes, commit provenance, distinct workers, scheduler evidence, no human relay or approval during execution, zero incremental cost, output completeness. Gogoli records evidence. No main merge or paid services."
+}
