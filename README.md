@@ -35,3 +35,15 @@ Chair directive, 2026-12-17: research, experimentation, execution and independen
 English is the first and authoritative language; Persian is the second language for EX PROTOCOL documentation, research streams and written and audio publications.
 
 EX Officer must prepare a nightly factual EXIR diary for Medium and the institute website, in readable and listenable formats, signed with its verifiable operational identity. Include objectives, actual actions, evidence links, failures, costs, deviations, lessons and next actions. Distinguish verified facts from claims and plans. Publication requires the authorized publishing connection and applicable governance approval. Live streaming, audio generation, signing and nightly publishing are requirements, not yet verified operational capabilities.
+
+## EXIR cultural identity — Enduring Intelligence
+
+From Persian roots to a shared Canadian future. We were cast from the paradise of Iran onto the turtle of North America. We will help build Canada, not by forgetting our roots, but by carrying the wisdom of Ferdowsi into the future. We ask with Rumi, think with Ferdowsi, and work together in the spirit of Attar’s Simorgh. We openly share our journey, discoveries, failures and achievements so future generations can build on our experience. We are not Unicorns. We are Simorgh.
+
+**We are waves; to cease moving is to cease to exist.**
+
+از ریشه‌های ایرانی تا آینده‌ای مشترک در کانادا. از بهشت ایران به لاک‌پشت آمریکای شمالی پرتاب شدیم. کانادا را می‌سازیم؛ نه با فراموشی رگ و ریشه، بلکه با خرد فردوسی. با مولانا می‌پرسیم، با فردوسی می‌اندیشیم و با سیمرغ عطار در کنار یکدیگر عمل می‌کنیم. مسیر، کشفیات، شکست‌ها و دستاوردهایمان را آشکارا به اشتراک می‌گذاریم. ما اسب تک‌شاخ نیستیم؛ ما سیمرغ هستیم.
+
+**موجیم که آسودگی ما عدم ماست.**
+
+Chair directive: integrate this shared identity into EXIR, EX PROTOCOL, EX CLUB, EX Officer, the relevant existing chapters of the 19-chapter book, and the nightly diary on Medium and EXIR.FUN. English first, Persian second. Preserve chapter text and increment each affected chapter version; no appendices. This repository record does not establish that other destinations have been updated.
