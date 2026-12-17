@@ -5,6 +5,7 @@ import signal
 import threading
 from phoenix.engine import Queue
 from phoenix.worker import run_once
+from runtime.recovery import recover
 
 def serve(path, stop, poll=1.0, max_backoff=30):
     if poll <= 0 or max_backoff < poll:
@@ -15,6 +16,7 @@ def serve(path, stop, poll=1.0, max_backoff=30):
         try:
             queue=Queue(path)
             while not stop.is_set():
+                recover(queue)
                 worked=run_once(queue)
                 delay=poll
                 if not worked:
