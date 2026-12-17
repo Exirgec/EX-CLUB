@@ -30,3 +30,4 @@ class RecoveryTests(unittest.TestCase):
         q.db.execute("UPDATE jobs SET lease=0 WHERE id='safe'")
         self.assertTrue(run_once(q))
         self.assertEqual(q.status("safe")[0],"done")
+        self.assertFalse(run_once(q))
