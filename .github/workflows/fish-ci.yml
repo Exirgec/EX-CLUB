@@ -1,0 +1,17 @@
+name: EX Fish CI
+on:
+  push:
+    branches: [ex-phoenix]
+    paths: ['fish/**', '.github/workflows/fish-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 -m unittest discover -s fish -p 'test_*.py' -v
