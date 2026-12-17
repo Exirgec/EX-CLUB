@@ -1,20 +1,14 @@
-name: Relay Models preflight
+# GitHub Models retired July 30, 2026: https://docs.github.com/en/github-models
+# Historical run 49970153423 failed JSON parsing. Do not retry retired endpoint.
+name: Relay Models preflight (retired)
 on:
-  push:
-    branches: [ex-phoenix]
-    paths: ['.github/workflows/relay-models-preflight.yml']
-permissions:
-  contents: read
-  models: read
+  workflow_dispatch:
+permissions: {}
 jobs:
-  catalog:
+  retired:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 1
     steps:
-      - name: Check catalog only (no inference or billing changes)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          curl --fail --silent --show-error --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/json' https://models.github.ai/catalog/models -o /tmp/catalog.json
-          python3 -c 'import json; x=json.load(open("/tmp/catalog.json")); assert isinstance(x,list) and x; print("Catalog accessible; models:",len(x))'
-          echo 'Catalog access does not establish free inference entitlement.'
+      - run: |
+          echo 'BLOCKED: GitHub Models retired; no inference attempted.'
+          exit 1
