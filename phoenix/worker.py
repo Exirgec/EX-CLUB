@@ -4,7 +4,10 @@ import hashlib
 import json
 from phoenix.engine import Queue
 
+from skills.catalog import validate
+
 def execute(payload):
+    payload = validate(payload)
     kind = payload.get("kind")
     if kind == "health":
         return {"kind": kind, "status": "ok"}
