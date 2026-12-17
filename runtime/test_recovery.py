@@ -31,3 +31,28 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(run_once(q))
         self.assertEqual(q.status("safe")[0],"done")
         self.assertFalse(run_once(q))
+
+    def test_recovery_across_database_reopen(self):
+        import tempfile
+        import json
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "queue.sqlite")
+            q = Queue(path)
+            try:
+                q.submit("restart", {"kind": "sha256", "text": "abc"})
+                _, _, old_token = q.claim()
+                q.db.execute("UPDATE jobs SET lease=0 WHERE id='restart'")
+            finally:
+                q.close()
+            q = Queue(path)
+            try:
+                self.assertTrue(run_once(q))
+                state, attempts, receipt = q.status("restart")
+                self.assertEqual((state, attempts), ("done", 2))
+                self.assertEqual(json.loads(receipt)["sha256"],
+                    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+                self.assertFalse(q.complete("restart", old_token, {"stale": True}))
+                self.assertFalse(run_once(q))
+            finally:
+                q.close()
