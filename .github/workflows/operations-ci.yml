@@ -1,0 +1,14 @@
+name: EX Operations CI
+on:
+  push:
+    branches: [ex-phoenix]
+    paths: ['business/**', '.github/workflows/operations-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s business -p 'test_*.py' -v
