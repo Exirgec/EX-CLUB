@@ -17,3 +17,31 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s runtime -p 'test_*.py' -v
       - run: python3 -m phoenix.worker --db /tmp/ex-zero.sqlite3 --health
+      - name: Run actual supervisor and verify queued work
+        run: |
+          python3 - <<'PY'
+          import tempfile, threading, time
+          from phoenix.engine import Queue
+          from runtime.service import serve
+          with tempfile.TemporaryDirectory() as d:
+              path=d+"/runtime.sqlite3"
+              q=Queue(path)
+              q.submit("cloud-smoke", {"kind":"health"})
+              stop=threading.Event()
+              t=threading.Thread(target=serve,args=(path,stop),daemon=True)
+              t.start()
+              try:
+                  for _ in range(100):
+                      result=q.status("cloud-smoke")
+                      if result[0]=="done":
+                          print("CLOUD SUPERVISOR VERIFIED",result)
+                          break
+                      time.sleep(.1)
+                  else:
+                      raise RuntimeError("Supervisor did not complete task")
+              finally:
+                  stop.set()
+                  t.join(5)
+                  q.close()
+              assert not t.is_alive()
+          PY
