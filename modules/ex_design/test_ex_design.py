@@ -15,6 +15,9 @@ class TestDesign(unittest.TestCase):
         for key,val in BRAND["colors"].items():
             self.assertIn(f"--ex-{key.replace('_','-')}:{val}",css())
         self.assertEqual(BRAND["status"],"candidate")
+        self.assertEqual(BRAND["colors"]["support"],"#F58220")
+        self.assertEqual(BRAND["domain_colors"]["BEAUTY"],"#A45CC4")
+        self.assertEqual(sum(BRAND["brand_ratio"].values()),100)
     def test_pilot(self):
         self.assertIn("EXIR.BEAUTY",page())
         self.assertIn('lang="fa" dir="rtl"',page())
