@@ -1,0 +1,41 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'">
+<title>EX Mentor • EX CLUB</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:22px;background:#f6f4fb;color:#28203d;font:17px/1.8 system-ui,sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header b{color:#5724a2;letter-spacing:2px}header b:before{content:'✳';font-size:28px;vertical-align:middle;margin-right:9px;color:#d3561f}
+button{font:inherit;cursor:pointer;color:#512099;background:white;border:1px solid #dbd3ec;border-radius:14px;padding:10px 16px}button:hover,button:focus-visible{border-color:#6725c9;background:#efe7ff}h1{font-size:clamp(27px,5vw,39px);line-height:1.45;margin:14px 0}main{margin:25px auto}small,footer{color:#635778;font-size:14px}section{background:white;padding:clamp(15px,4vw,32px);border-radius:23px;margin:16px 0}section button{display:block;width:100%;text-align:start;margin:10px 0}strong{color:#5521ac}code,pre{display:block;background:#25183f;color:#faf3ff;padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font:15px/1.65 monospace}aside{background:#fff3e4;padding:15px;border-radius:14px}#help{background:#5925ad;color:white}h2{font-size:21px}hr{border:0;border-top:1px solid #ddd}footer{margin-top:26px}
+</style>
+<header dir="ltr"><b>EX CLUB</b><span>EX Mentor</span><button id="lang"></button></header>
+<main aria-live="polite" id="panel"></main><nav><button id="reset"></button><button id="help"></button></nav><footer id="note"></footer>
+<script>
+const el=id=>document.getElementById(id);
+let en=false, selected=-1, answer=-1, help=false;
+const t=(fa,english)=>en?english:fa;
+function render(){
+ document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa';
+ el('lang').textContent=en?'فارسی':'English';
+ el('reset').textContent=t('شروع دوباره','Start over');
+ el('help').textContent=help?t('بستن راهنما','Close help'):t('کمک می‌خواهم','Get help');
+ el('note').textContent=t('تمرین آفلاین با دادهٔ ساختگی • هیچ اطلاعاتی ارسال یا ذخیره نمی‌شود.','Offline practice with synthetic data • No data is sent or saved.');
+ const items=[
+ ['crm','EX CRM',t('پیگیری مشتریان را منظم کنیم','Organize customer follow-ups'),t('مشتری نمونه C1 خواسته جمعه با او تماس بگیرید. چه می‌کنید؟','Demo customer C1 requests a Friday call. What do you do?'),[t('یک مشتری دیگر می‌سازم','Create another customer'),t('یادداشت تماس را به C1 وصل می‌کنم','Attach a follow-up to C1')],1,t('در سابقهٔ C1 باید یک یادداشت با شناسهٔ R1 و متن Follow up Friday دیده شود.','C1 should have one entry R1 reading Follow up Friday.')],
+ ['erp','EX ERP',t('تراز سند را کنترل کنیم','Check a journal entry'),t('برای دو ردیف ۵۰۰۰+ و ۴۹۰۰− چه تصمیمی می‌گیرید؟','What should happen to entries +5000 and −4900?'),[t('رد سند و بررسی اختلاف ۱۰۰ واحدی','Reject and check the 100-unit gap'),t('ثبت همین دو ردیف','Post both lines')],0,t('سند اول باید بدون ثبت رد شود. نمونهٔ دوم با ۵۰۰۰+ و ۵۰۰۰− جمع صفر دارد.','The first entry must leave no records. The second pair +5000 and −5000 balances to zero.')],
+ ['skills','EX Skills',t('تغییر محتوای فایل را تشخیص دهیم','Detect a change in file contents'),t('دو فایل هم‌نام داریم. برای بررسی تغییر محتوا چه چیزی را مقایسه کنیم؟','Two files share a name. How do we check for changed content?'),[t('نام فایل‌ها','Filenames'),t('اثر انگشت SHA-256 محتوای هر فایل','SHA-256 of each file’s bytes')],1,t('اثر انگشت متن abc بدون خط جدید با ba7816bf شروع می‌شود. تفاوت اثر انگشت نشانهٔ تفاوت محتواست.','The digest of abc without a newline starts with ba7816bf. Different digests indicate different content.')]];
+ const x=items[selected],ok=x&&answer===x[5];
+ let html='<small>'+t('راهنمای شرکت‌ها','Company guide')+' · '+(x?ok?'3/3':'2/3':'1/3')+'</small>';
+ if(!x)html+='<h1>'+t('از کدام کار شروع کنیم؟','What would you like to try?')+'</h1><section>'+items.map((v,i)=>'<button data-i="'+i+'"><strong dir="ltr">'+v[1]+'</strong><br>'+v[2]+'</button>').join('')+'</section>';
+ else{
+ html+='<h1>'+x[1]+'</h1><section>'+x[3]+x[4].map((v,i)=>'<button aria-pressed="'+(i===answer)+'" data-a="'+i+'">'+(i===answer?'● ':'')+v+'</button>').join('');
+ if(answer>=0)html+='<aside>'+(ok?t('درست است. ','Correct. '):t('یک بار دیگر امتحان کنید. ','Try again. '))+x[6]+'</aside>';
+ if(ok)html+='<h2>'+t('اجرای اختیاری با پایتون ۳','Optional Python 3 demo')+'</h2>'+t('در پوشهٔ اصلی نسخهٔ آزمایشی اجرا کنید. این صفحه فقط پاسخ تمرین را بررسی کرد.','Run from the candidate checkout root. This page only checked the quiz answer.')+'<code>python3 -m mentor.demo '+x[0]+'</code>'+t('نشانهٔ موفقیت در خروجی','Look for')+' <bdi>“demo_passed” = true</bdi>';
+ html+='</section>';}
+ if(help)html+='<section><h2>'+t('راهنمای همین مرحله','Help for this step')+'</h2>'+(x?ok?t('اگر پایتون ندارید، همین تمرین کافی است. در صورت خطای ماژول، پوشه و شاخه را بررسی کنید.','No Python? The quiz works on its own. For module errors, check the folder and branch.'):x[6]:t('برای فروش گزینهٔ اول، امور مالی گزینهٔ دوم و کنترل فایل گزینهٔ سوم را امتحان کنید.','Try the first option for sales, the second for finance, or the third for files.'))+'<p>'+t('متن آماده برای راهنمای انسانی، بدون ارسال خودکار','Draft for a human mentor. Nothing is sent automatically.')+'</p><pre dir="auto">'+t('برای این مرحله یک نمونهٔ عملی می‌خواهم. لطفاً بدون دادهٔ واقعی راهنمایی کنید.','Please walk me through this step using synthetic data.')+'\nEX CLUB / '+(x?x[1]:'Onboarding')+' / '+(ok?'Demo':x?'Practice':'Selection')+'</pre></section>';
+ el('panel').innerHTML=html;
+}
+el('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!==undefined){selected=+b.dataset.i;answer=-1}else answer=+b.dataset.a;render()};
+el('reset').onclick=()=>{selected=answer=-1;help=false;render()};
+el('lang').onclick=()=>{en=!en;render()};
+el('help').onclick=()=>{help=!help;render();if(help)document.querySelector('section:last-child').scrollIntoView()};
+render()
+</script></html>
