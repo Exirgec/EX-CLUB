@@ -1,0 +1,34 @@
+{
+  "mission": "EXIR-ERP-PRIORITY-001",
+  "version": "0.1.0",
+  "date": "2026-12-18",
+  "status": "LOCAL_SYNTHETIC_TEST_PASS_DRAFT",
+  "base_branch": "feature/ex-commerce-mvp",
+  "base_commit": "9bb5a971e6a59de535fb254869ed4fd4838daa3e",
+  "python": "3.12.16",
+  "tests": {
+    "total": 30,
+    "new": 10,
+    "regressions": 20,
+    "failed": 0
+  },
+  "pilot": "EXIR.BEAUTY simulated",
+  "sample": {
+    "sale_cad_minor": 5650,
+    "partial_refund_cad_minor": 2825,
+    "net_cad_minor": 2825,
+    "net_tax_minor": 325,
+    "inventory_remaining": 9,
+    "replay_new_journals": 0
+  },
+  "subscription_purchased": false,
+  "erpnext_live_test": false,
+  "production_deployed": false,
+  "approvals": "independent audit and four-role approval pending",
+  "sha256": {
+    "erp/beauty_bridge.py": "6a2b7ec80f27e070f08ede34a27520fd21ba8e9f146387485a4a97aef9435fe8",
+    "erp/test_beauty_bridge.py": "b73384a4ef96f82420d44a35c77f57562f7eded3e864523f8fa703a7d271adbd",
+    "erp/README.md": "f8dda7107a774ab751afd8f7b4c41a3ef3b3488c882c348a807f0a73272990f0",
+    "missions/EXIR-ERP-PRIORITY-001/test-result.txt": "69b4e2d8d00fc8fa8cfb3367d7d1872045cc64dc5690947b116c6145c4623bfe"
+  }
+}

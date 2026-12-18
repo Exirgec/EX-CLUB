@@ -1,0 +1,35 @@
+test_conflicting_journal (erp.test_beauty_bridge.BeautyPilot.test_conflicting_journal) ... ok
+test_frappe_preview (erp.test_beauty_bridge.BeautyPilot.test_frappe_preview) ... ok
+test_full_reversal (erp.test_beauty_bridge.BeautyPilot.test_full_reversal) ... ok
+test_orphan (erp.test_beauty_bridge.BeautyPilot.test_orphan) ... ok
+test_pod_isolation (erp.test_beauty_bridge.BeautyPilot.test_pod_isolation) ... ok
+test_reject_mixed_ledger (erp.test_beauty_bridge.BeautyPilot.test_reject_mixed_ledger) ... ok
+test_reject_non_demo_receipt (erp.test_beauty_bridge.BeautyPilot.test_reject_non_demo_receipt) ... ok
+test_restart (erp.test_beauty_bridge.BeautyPilot.test_restart) ... ok
+test_sale_return_and_replay (erp.test_beauty_bridge.BeautyPilot.test_sale_return_and_replay) ... ok
+test_zero_value (erp.test_beauty_bridge.BeautyPilot.test_zero_value) ... ok
+test_duplicate_sale_and_refund (pos.test_store.TestPOS.test_duplicate_sale_and_refund) ... ok
+test_invalid_quantity_and_id (pos.test_store.TestPOS.test_invalid_quantity_and_id) ... ok
+test_overrefund_atomic (pos.test_store.TestPOS.test_overrefund_atomic) ... ok
+test_oversell_atomic (pos.test_store.TestPOS.test_oversell_atomic) ... ok
+test_partial_refund_and_price_snapshot (pos.test_store.TestPOS.test_partial_refund_and_price_snapshot) ... ok
+test_reopen_persistence (pos.test_store.TestPOS.test_reopen_persistence) ... ok
+test_rounding_conservation (pos.test_store.TestPOS.test_rounding_conservation) ... ok
+test_sale_tax_stock_report (pos.test_store.TestPOS.test_sale_tax_stock_report) ... ok
+test_wrong_sale_or_sku (pos.test_store.TestPOS.test_wrong_sale_or_sku) ... ok
+test_exir_internal (commerce.test_quote.ExirPilot.test_exir_internal) ... ok
+test_invalid (commerce.test_quote.ExirPilot.test_invalid) ... ok
+test_rounding (commerce.test_quote.ExirPilot.test_rounding) ... ok
+test_invalid (supply.test_store.SupplyTests.test_invalid) ... ok
+test_issue (supply.test_store.SupplyTests.test_issue) ... ok
+test_receipt (supply.test_store.SupplyTests.test_receipt) ... ok
+test_invalid (business.test_operations.OperationsTests.test_invalid) ... ok
+test_sale (business.test_operations.OperationsTests.test_sale) ... ok
+test_staff (business.test_operations.OperationsTests.test_staff) ... ok
+test_balanced (tests.test_business.BusinessTests.test_balanced) ... ok
+test_contact (tests.test_business.BusinessTests.test_contact) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.067s
+
+OK
