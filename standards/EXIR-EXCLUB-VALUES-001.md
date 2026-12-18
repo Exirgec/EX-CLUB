@@ -1,10 +1,12 @@
-# EXIR-EXCLUB-VALUES-001 — v0.1.0
+# EXIR-EXCLUB-VALUES-001 — v0.1.1
 Date: 2026-12-18 | DRAFT / HOLD — proposed engineering acceptance standard; not release authorization.
 
 ## Purpose
 EX CLUB is a technological social-responsibility initiative, not a customer-acquisition or money-making venture. Enterprise-grade quality must be usable by small and medium organizations. Ease, simplicity, responsiveness to divergent customer views and responsibility to the audience of every product or service are essential. Customer is king means respecting agency, listening and delivering value, not coercing people or obeying harmful requests. Daily creativity transforms supply chains into value-creation chains. Resilience means choosing the soundest path at dilemmas to preserve self, companions and society, in that order of consideration without sacrificing others' fundamental rights.
 
 Pop Sugar: responsibility toward self; Pop Honey: responsibility and value for companions; Pop Star: responsibility and positive impact for society, including independent human credibility beyond the company brand. Personal reach can be an indicator, never sufficient evidence or an automated ranking. Progress is voluntary.
+
+Exir.beauty prioritizes individual growth and personal branding in social networks. All GECs are to have their own social channels under Pani Club oversight, subject to consent, account ownership, platform rules, clear AI/human identity, privacy and governance. This is a policy goal, not permission to create accounts or publish. V09 adds a synthetic acceptance scenario: each GEC profile has an accountable owner, a personal growth goal, a reviewed content plan, consent/rights records and a correction/exit path; Pani Club review is documented, with no follower-count target or impersonation.
 
 ## Acceptance gates (proposed thresholds)
 - **V01 Enterprise quality / کیفیت سازمانی** — All critical acceptance and regression cases pass; zero unresolved critical/high security defects; backup/restore and least privilege demonstrated where applicable.
@@ -45,6 +47,7 @@ Chapter 15 is the canonical book location; chapter 11 operationalizes gates. Eac
 ## فارسی
 باشگاه اکسیر برای جذب مشتری و پول‌سازی خود باشگاه نیست؛ کیفیت در حد شرکت‌های بزرگ و قابل استفاده شرکت‌های کوچک و متوسط، راحتی، سادگی، تأثیرپذیری از دیدگاه‌های متفاوت مشتریان و مسئولیت اجتماعی در قبال مخاطبان هر محصول یا خدمت معیار است. مشتری پادشاه است: کرامت و اختیار او، شنیدن نظر و عرضه ارزش؛ نه اجبار یا پذیرش درخواست زیان‌بار. با خلاقیت روزانه زنجیره تأمین به زنجیره ارزش‌آفرینی تبدیل می‌شود. تاب‌آوری یعنی انتخاب صحیح‌ترین مسیر در دوراهی‌ها برای حفظ خود، همراهان و جامعه، بدون نقض حقوق بنیادی دیگران.
 پاپ شوگر: خود؛ پاپ هانی: همراهان؛ پاپ استار: جامعه و اعتبار انسانی مستقل از برند شرکت. دنبال‌کننده نشانه احتمالی اثرگذاری است نه معیار کافی. رشد داوطلبانه است.
+Exir.beauty رشد فردی و برندینگ شخصی را در شبکه‌های اجتماعی اولویت می‌دهد؛ همه گک‌های اکسیر شبکه‌های اجتماعی خود را تحت نظارت پانی کلاب خواهند داشت. در آزمون ساختگی V09، مالک پاسخگو، هدف رشد، برنامه محتوایی بازبینی‌شده، رضایت و حقوق محتوا، مسیر اصلاح و خروج و رسید نظارت احراز شود؛ هویت هوش مصنوعی شفاف، بدون جعل هویت و بدون هدف اجباری تعداد دنبال‌کننده. این هدف سیاستی مجوز ساخت حساب یا انتشار نیست.
 - V01 Enterprise quality / کیفیت سازمانی: تمام آزمون‌های حیاتی و رگرسیون موفق؛ صفر نقص امنیتی حل‌نشده بحرانی/زیاد؛ اثبات بازیابی و حداقل اختیار در صورت کاربرد.
 - V02 SME usability / کاربرد برای SME: نصب در محیط پاک، اجرای مسیر اصلی با داده ساختگی بدون سرویس پولی اجباری؛ منابع و هزینه اختیاری روشن.
 - V03 Ease and simplicity / راحتی و سادگی: حداقل ۴ نفر از ۵ کاربر نماینده تازه‌کار مسیر اصلی را بدون کمک کامل کنند؛ بدون مانع حیاتی دسترس‌پذیری؛ ثبت زمان، مراحل و اصطکاک نسبت به مبنا.
