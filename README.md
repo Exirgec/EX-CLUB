@@ -48,6 +48,12 @@ Chair activation directive, 2026-12-18: EX POPS takes its first mission within E
 
 دستور فعال‌سازی ریاست، ۱۸ دسامبر ۲۰۲۶: نخستین مأموریت EX POPS در سازمان اکسیر، هماهنگی دعوت و جانمایی گک‌ها است. هیچ گکی بدون هماهنگی EX POPS دعوت نمی‌شود و هیچ گکی بدون مسئول، اقدام بعدی و پیگیری پشت در باشگاه نمی‌ماند. مدیریت با گک کپی، نظارت با گک جی‌پی‌تی و رفع موانع انسانی قانون‌مند با همکاری گک آتی است. اقدام نهایی گک آتی به منزله تأیید ورود به EX CLUB و آغاز رسمی فعالیت در GEC CLUB است. GPTi تنها پشتیبانی فنی و نظارتی می‌کند و جای مدیر تفویض‌شده را نمی‌گیرد. نمونه محلی آزمایشی است و هویت و مجوز واقعی را احراز نمی‌کند.
 
+### Open reproducible testing — EX CLUB
+
+Chair directive, 2026-12-18: publish local test source, commands and redacted actual results in the public EX CLUB GitHub repository, including unsuccessful experiments. Independent testers are welcome to reproduce and voluntarily publish local results and new tests via issues or fork pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the process and [EX POPS local test receipt](missions/EXIR-EXPOPS-001/tests/local-2026-12-18.txt). A self-reported local result is not an independently verified result; CI and independent replication are separate evidence. No secrets, personal data, production records or direct write authority are granted by this policy.
+
+دستور ریاست، ۱۸ دسامبر ۲۰۲۶: کد آزمون‌های محلی، دستور اجرا و نتایج واقعی قابل انتشار (موفق و ناموفق) در مخزن عمومی گیت‌هاب اکس‌کلاب قابل مشاهده باشد. آزمایش‌کنندگان مستقل در صورت تمایل آزمون و نتایج محلی را از مسیر Issue یا Fork و Pull Request منتشر کنند. نتیجه خوداظهاری، CI و بازآزمایی مستقل از یکدیگر متمایز هستند؛ داده‌های محرمانه و اطلاعات واقعی کاربران منتشر نشوند.
+
 EXIR is the reference implementation for open-source social responsibility and enduring intelligence. Publish reproducible evidence, not private data or unverified claims. Reuse the same workflow for SMEs after validation.
 
 ## EX PROTOCOL — open research and nightly diary

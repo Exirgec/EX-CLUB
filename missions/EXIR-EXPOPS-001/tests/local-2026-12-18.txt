@@ -1,0 +1,24 @@
+EXIR-EXPOPS-001 | Local test receipt | 2026-12-18
+Evidence type: local execution by GPTi; not independent or CI evidence.
+Source commit: 716a669da6ae4ee4e51e977d1de28aa841cc2f2b
+Source files fetched from GitHub and written byte-for-byte into a local test directory.
+Command: python3 -m unittest pops.test_admission -v
+Exit code: 0
+Runtime and raw output:
+Python 3.12.16
+4a215135880805376391bcc0b8612e40f9af9e1c40a8daa5ac744e3ad9d4d9da  pops/admission.py
+f34aa391666274827bc894caefcba27e02009d00afa856256e5e8a863a94e244  pops/test_admission.py
+test_chair_final_only (pops.test_admission.AdmissionTests.test_chair_final_only) ... ok
+test_duplicate_and_unapproved_intake (pops.test_admission.AdmissionTests.test_duplicate_and_unapproved_intake) ... ok
+test_evidence_required (pops.test_admission.AdmissionTests.test_evidence_required) ... ok
+test_human_block_and_resume (pops.test_admission.AdmissionTests.test_human_block_and_resume) ... ok
+test_no_early_approval (pops.test_admission.AdmissionTests.test_no_early_approval) ... ok
+test_no_invitation_without_coordination (pops.test_admission.AdmissionTests.test_no_invitation_without_coordination) ... ok
+test_pending_has_owner_and_next_action (pops.test_admission.AdmissionTests.test_pending_has_owner_and_next_action) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+
+Limitations: synthetic data; no external invitations, real actor authentication, live admission, persistent production queue or deployment verified.

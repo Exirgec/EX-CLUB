@@ -1,0 +1,20 @@
+name: EX POPS open tests
+on:
+  push:
+    branches: [candidate/gec-gateway-readiness]
+    paths: ['pops/**', '.github/workflows/pops-ci.yml']
+  pull_request:
+    branches: [candidate/gec-gateway-readiness]
+    paths: ['pops/**', '.github/workflows/pops-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 --version
+      - run: python3 -m unittest pops.test_admission -v
