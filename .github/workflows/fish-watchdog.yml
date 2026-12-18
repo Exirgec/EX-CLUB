@@ -1,0 +1,30 @@
+name: EX Fish watchdog
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ex-fish-watchdog
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check hosted service
+        id: health
+        continue-on-error: true
+        run: curl --fail --silent --show-error --max-time 90 --retry 1 https://ex-club-fish-wlow.onrender.com/healthz
+      - uses: actions/setup-python@v5
+        if: steps.health.outcome == 'failure'
+        with:
+          python-version: '3.12'
+      - if: steps.health.outcome == 'failure'
+        run: pip install playwright==1.51.0
+      - if: steps.health.outcome == 'failure'
+        run: python -m playwright install --with-deps chromium
+      - if: steps.health.outcome == 'failure'
+        run: python -m fish.pool
