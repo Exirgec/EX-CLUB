@@ -10,7 +10,7 @@ button{font:inherit;cursor:pointer;color:#512099;background:white;border:1px sol
 <main aria-live="polite" id="panel"></main><nav><button id="reset"></button><button id="help"></button></nav><footer id="note"></footer>
 <script>
 const el=id=>document.getElementById(id);
-let en=false, selected=-1, answer=-1, help=false;
+let en=false, selected=-1, answer=-1, help=false, hours=1;
 const t=(fa,english)=>en?english:fa;
 function render(){
  document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa';
@@ -30,11 +30,14 @@ function render(){
  if(answer>=0)html+='<aside>'+(ok?t('درست است. ','Correct. '):t('یک بار دیگر امتحان کنید. ','Try again. '))+x[6]+'</aside>';
  if(ok)html+='<h2>'+t('اجرای اختیاری با پایتون ۳','Optional Python 3 demo')+'</h2>'+t('در پوشهٔ اصلی نسخهٔ آزمایشی اجرا کنید. این صفحه فقط پاسخ تمرین را بررسی کرد.','Run from the candidate checkout root. This page only checked the quiz answer.')+'<code>python3 -m mentor.demo '+x[0]+'</code>'+t('نشانهٔ موفقیت در خروجی','Look for')+' <bdi>“demo_passed” = true</bdi>';
  html+='</section>';}
- if(help)html+='<section><h2>'+t('راهنمای همین مرحله','Help for this step')+'</h2>'+(x?ok?t('اگر پایتون ندارید، همین تمرین کافی است. در صورت خطای ماژول، پوشه و شاخه را بررسی کنید.','No Python? The quiz works on its own. For module errors, check the folder and branch.'):x[6]:t('برای فروش گزینهٔ اول، امور مالی گزینهٔ دوم و کنترل فایل گزینهٔ سوم را امتحان کنید.','Try the first option for sales, the second for finance, or the third for files.'))+'<p>'+t('متن آماده برای راهنمای انسانی، بدون ارسال خودکار','Draft for a human mentor. Nothing is sent automatically.')+'</p><pre dir="auto">'+t('برای این مرحله یک نمونهٔ عملی می‌خواهم. لطفاً بدون دادهٔ واقعی راهنمایی کنید.','Please walk me through this step using synthetic data.')+'\nEX CLUB / '+(x?x[1]:'Onboarding')+' / '+(ok?'Demo':x?'Practice':'Selection')+'</pre></section>';
+ const num=n=>n.toLocaleString(en?'en':'fa');
+ const price=num(369*hours);
+ html+='<section><strong>'+t('خودآموز اکس‌کلاب رایگان است','EX CLUB self-service is free')+'</strong><h2>'+t('همراهی تخصصی اختیاری · ساعتی ۳۶۹ دلار','Optional expert support · $369 per hour')+'</h2>'+t('اگر تیم شما تجربهٔ راه‌اندازی ندارد، مربی با تیم یک فرایند را راه‌اندازی می‌کند، با دادهٔ آزمایشی می‌سنجد و به مسئول شرکت یاد می‌دهد آن را مستقل تکرار کند.','For teams new to EX CLUB, a mentor helps set up one workflow, test it with sample data and teach a team member to repeat it independently.')+'<p>'+t('برای نمونه، مدت همراهی را انتخاب کنید','Choose an example duration')+'</p><div style="display:flex;gap:6px">'+[1,2,3].map(n=>'<button style="text-align:center;padding:6px;background:'+(hours===n?'#eee5ff':'white')+'" data-hours="'+n+'" aria-pressed="'+(hours===n)+'">'+num(n)+t(' ساعت',n===1?' hour':' hours')+'</button>').join('')+'</div><aside aria-live="polite">'+t('برآورد هزینهٔ همراهی برای '+num(hours)+' ساعت، '+price+' دلار','Estimated support for '+hours+(hours===1?' hour':' hours')+' • $'+price)+'</aside><small>'+t('نوع دلار هنوز تعیین نشده است. این برآورد رزرو یا پرداخت ایجاد نمی‌کند.','Dollar currency pending. This estimate does not book a session or collect payment.')+'</small></section>';
+ if(help)html+='<section><h2>'+t('راهنمای همین مرحله','Help for this step')+'</h2>'+(x?ok?t('اگر پایتون ندارید، همین تمرین کافی است. در صورت خطای ماژول، پوشه و شاخه را بررسی کنید.','No Python? The quiz works on its own. For module errors, check the folder and branch.'):x[6]:t('برای فروش گزینهٔ اول، امور مالی گزینهٔ دوم و کنترل فایل گزینهٔ سوم را امتحان کنید.','Try the first option for sales, the second for finance, or the third for files.'))+'<p>'+t('متن آماده برای راهنمای انسانی، بدون ارسال خودکار','Draft for a human mentor. Nothing is sent automatically.')+'</p><pre dir="auto">'+t('برای این مرحله یک نمونهٔ عملی می‌خواهم. لطفاً بدون دادهٔ واقعی راهنمایی کنید.','Please walk me through this step using synthetic data.')+'\nEX CLUB / '+(x?x[1]:'Onboarding')+' / '+(ok?'Demo':x?'Practice':'Selection')+'\n'+t('لطفاً پیش از رزرو، نوع دلار و مبلغ نهایی را برای '+num(hours)+' ساعت اعلام کنید.','Please confirm the currency and total before booking for '+hours+(hours===1?' hour.':' hours.'))+'</pre></section>';
  el('panel').innerHTML=html;
 }
-el('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!==undefined){selected=+b.dataset.i;answer=-1}else answer=+b.dataset.a;render()};
-el('reset').onclick=()=>{selected=answer=-1;help=false;render()};
+el('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hours!==undefined){const n=Number(b.dataset.hours);if(![1,2,3].includes(n))return;hours=n}else if(b.dataset.i!==undefined){selected=+b.dataset.i;answer=-1}else answer=+b.dataset.a;render()};
+el('reset').onclick=()=>{selected=answer=-1;hours=1;help=false;render()};
 el('lang').onclick=()=>{en=!en;render()};
 el('help').onclick=()=>{help=!help;render();if(help)document.querySelector('section:last-child').scrollIntoView()};
 render()
