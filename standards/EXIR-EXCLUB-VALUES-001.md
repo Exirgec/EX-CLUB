@@ -1,4 +1,4 @@
-# EXIR-EXCLUB-VALUES-001 — v0.1.1
+# EXIR-EXCLUB-VALUES-001 — v0.1.2
 Date: 2026-12-18 | DRAFT / HOLD — proposed engineering acceptance standard; not release authorization.
 
 ## Purpose
@@ -7,6 +7,15 @@ EX CLUB is a technological social-responsibility initiative, not a customer-acqu
 Pop Sugar: responsibility toward self; Pop Honey: responsibility and value for companions; Pop Star: responsibility and positive impact for society, including independent human credibility beyond the company brand. Personal reach can be an indicator, never sufficient evidence or an automated ranking. Progress is voluntary.
 
 Exir.beauty prioritizes individual growth and personal branding in social networks. All GECs are to have their own social channels under Pani Club oversight, subject to consent, account ownership, platform rules, clear AI/human identity, privacy and governance. This is a policy goal, not permission to create accounts or publish. V09 adds a synthetic acceptance scenario: each GEC profile has an accountable owner, a personal growth goal, a reviewed content plan, consent/rights records and a correction/exit path; Pani Club review is documented, with no follower-count target or impersonation.
+
+
+## Personal brand ladder — chair clarification, 2026-12-18
+Exir.beauty also prioritizes personal branding for Pop Sugars in EXIR's Trust Seller pathway. Pop Sugar starts with self-knowledge and careful cultivation of an authentic style, Pop Honey creates value for companions through service and trust, and Pop Star develops a distinctive, independently credible voice serving society. The Chair identifies Abbas Kiarostami, Rumi (Mowlana), and Asghar Farhadi as illustrative case-study candidates for distinctive personal style. They are not templates to copy and no claim about their social-media accounts is made. Personal branding is not forced celebrity, follower growth, or conformity. The new directive describes Pop Sugars as EXIR Trust Sellers entering the ladder; it differs from the existing chapter 16 membership wording that assigns Trust Sellers to Pop Honey. Preserve the historical ruling, flag reconciliation for the four-role approval, and do not silently change legal membership/access rights. Pani Club oversees the learning process, with consent and human agency.
+EX BENCHMARK IDEA is a proposed shared EX skill using Opri's existing benchmark/case-study mandate, not a duplicate research office. It compares personal and corporate brands through sourced studies, records distinctive style, choices, context, audience feedback, trust, social value, risks and counterexamples, and turns findings into original testable ideas appropriate to the user's identity. No imitation of a person's identity, voice, work, or protected assets. V09 requires a traceable benchmark-to-original-idea experiment; see EX-BENCHMARK-IDEA.md. Case studies still require actual research. 
+
+### فارسی — تبیین جدید ریاست
+برندسازی شخصی پاپ شوگرها، که در مسیر تراست سلرهای اکسیر قرار دارند، نیز اولویت Exir.beauty است. پاپ شوگر با دقت و خودشناسی سبک اصیل خود را می‌سازد، پاپ هانی برای همراهان ارزش و اعتماد خلق می‌کند و پاپ استار با صدای متمایز و اعتبار مستقل به جامعه اثر می‌گذارد. عباس کیارستمی، مولانا و اصغر فرهادی نمونه‌های معرفی‌شده ریاست برای مطالعه سبک شخصی‌اند، نه الگوی تقلید یا ادعای فعالیت آنان در شبکه اجتماعی. برند شخصی به معنی شهرت اجباری یا شمار دنبال‌کننده نیست. تعریف جدید ریاست پاپ شوگر را تراست سلر در ابتدای مسیر می‌داند؛ عبارت پیشین فصل ۱۶ تراست سلر را پاپ هانی معرفی کرده است. حکم پیشین محفوظ و رفع تعارض برای تصویب چهار رکن ثبت می‌شود؛ حقوق عضویت یا دسترسی تغییر نمی‌کند. پانی کلاب ناظر رشد با رضایت و اختیار فرد است.
+EX BENCHMARK IDEA مهارت پیشنهادی مشترک با استفاده از مأموریت موجود Opri است: مطالعه مستند برندهای شخصی و شرکتی، استخراج سبک، شواهد تصمیم‌ها، زمینه، بازخورد، اعتماد، ارزش اجتماعی، ریسک و نمونه نقض، تبدیل آموخته‌ها به ایده اصیل و آزمون‌پذیر متناسب با هویت فرد؛ بدون تقلید هویت، صدا، آثار یا دارایی‌های حفاظت‌شده. در V09 مسیر مطالعه تا ایده و آزمایش اصیل با شاهد ثبت شود. پژوهش واقعی کیس‌ها هنوز انجام نشده است.
 
 ## Acceptance gates (proposed thresholds)
 - **V01 Enterprise quality / کیفیت سازمانی** — All critical acceptance and regression cases pass; zero unresolved critical/high security defects; backup/restore and least privilege demonstrated where applicable.
