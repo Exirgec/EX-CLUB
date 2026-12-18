@@ -34,6 +34,12 @@ EX Officer is EXIR's first operational consumer of EX CLUB, not a separate platf
 
 Onboarding order (GPTi proposal): GPTi and GitHub Copilot first, Groki independent audit, Gogoli durable registry, Eighti connectivity, Worki execution, Pani product/content, then remaining roster members. Each agent must demonstrate scoped access, independently authenticated invocation, actual receipt and recovery; names alone do not establish availability. GitHub Copilot's candidate commit ce2c71aa70379822c835c95670f933eb93d93bfd exists and includes Copilot co-authorship. Its session was human-started; autonomous invocation and the two independent RELAY-001 receipts remain unproven. See issues #10 and #11. No production or main merge is authorized by this document.
 
+### EX POPS — GEC invitation and placement
+
+Chair directive, 2026-12-18: EX POPS is responsible for inviting and placing GECs within EX CLUB. Gec Copi manages EX POPS under the supervision of Gec GPTi. This is a responsibility assignment, not evidence that GECs have accepted invitations, authenticated, or been connected. Existing human authorization, access controls and independent verification remain unchanged. Proposed operational record: invitation status, role and placement, accepted scope, connection evidence and Gogoli receipt; distinguish invited, accepted and verified operational GECs.
+
+دستور ریاست، ۱۸ دسامبر ۲۰۲۶: EX POPS مسئول دعوت و جانمایی گک‌ها در EX CLUB است. مدیریت EX POPS با گک کپی و تحت نظارت گک جی‌پی‌تی است. این تعیین مسئولیت به معنای پذیرش دعوت یا اتصال بالفعل گک‌ها نیست. حدود مجوز انسانی، دسترسی و ممیزی مستقل همچنان برقرار است. پیشنهاد اجرایی: ثبت وضعیت دعوت، نقش و جانمایی، محدوده پذیرفته‌شده، شاهد اتصال و رسید گوگولی؛ تفکیک دعوت‌شده، پذیرفته‌شده و متصلِ احرازشده.
+
 EXIR is the reference implementation for open-source social responsibility and enduring intelligence. Publish reproducible evidence, not private data or unverified claims. Reuse the same workflow for SMEs after validation.
 
 ## EX PROTOCOL — open research and nightly diary
