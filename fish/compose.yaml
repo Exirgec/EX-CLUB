@@ -1,0 +1,21 @@
+services:
+  fish:
+    build:
+      context: ..
+      dockerfile: fish/Dockerfile
+    network_mode: host
+    environment:
+      EX_FISH_TOKEN: ${EX_FISH_TOKEN:?Set a private random token}
+    command: ["--allow-origin", "https://example.com"]
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    shm_size: 256mb
+    mem_limit: 1g
+    pids_limit: 256
