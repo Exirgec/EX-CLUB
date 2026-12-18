@@ -19,3 +19,7 @@ EXIR believes that lasting competitive advantage comes from creativity and conti
 Integration roadmap: OpenAI/Codex, Google Gemini, Anthropic Claude, xAI Grok, Microsoft Copilot, DeepSeek, Mistral, local models, Goose, Berd, Block Agent Skills, MCP tools and ACP/A2A agents. The register interface accepts Python callbacks today; network adapters and protocol bridges are not yet implemented or connected. Never place API keys in source. Provider usage may incur charges. Production execution requires explicit authorization.
 
 MIT license. Built by EXIR.
+
+## EX MENTOR — Sherpa
+
+For mentoring, installation guidance, and open-source integration support, connect with [EX MENTOR](https://exir.fun/exmentor).
