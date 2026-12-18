@@ -1,4 +1,4 @@
-"""EXIR-EXCLUB-VALUES-001 v0.1.1: structural receipt checker only.
+"""EXIR-EXCLUB-VALUES-001 v0.1.2: structural receipt checker only.
 No authorization, no network, no verification of evidence authenticity.
 Run: python standards/check_values.py --self-test
      python standards/check_values.py receipt.json
@@ -13,7 +13,7 @@ FIELDS = ("method", "observed", "evidence_ref", "reviewer", "date")
 def check(receipt):
     if not isinstance(receipt, dict) or not all(isinstance(receipt.get(k), str) and receipt[k].strip() for k in ("product", "version", "artifact")):
         return "HOLD"
-    if receipt.get("standard") != "EXIR-EXCLUB-VALUES-001@0.1.1":
+    if receipt.get("standard") != "EXIR-EXCLUB-VALUES-001@0.1.2":
         return "HOLD"
     rows = receipt.get("criteria")
     if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
@@ -29,7 +29,7 @@ def check(receipt):
 
 def fixture():
     return {"product": "synthetic-demo", "version": "0.0.0", "artifact": "synthetic-only",
-            "standard": "EXIR-EXCLUB-VALUES-001@0.1.1",
+            "standard": "EXIR-EXCLUB-VALUES-001@0.1.2",
             "criteria": [{"id": i, "result": "PASS", "method": "synthetic", "observed": "synthetic",
                           "evidence_ref": "synthetic", "reviewer": "synthetic", "date": "2026-12-18"} for i in sorted(IDS)]}
 
