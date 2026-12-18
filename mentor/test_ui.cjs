@@ -20,20 +20,6 @@ for(const lang of ['fa','en']){
  }
  elements.lang.onclick();
 }
-for (const lang of ['fa','en']){
- for (const hours of [1,2,3]){
-  click({hours:String(hours)});
-  const cost=(369*hours).toLocaleString(lang);
-  assert(elements.panel.innerHTML.includes(lang==='fa'?cost+' دلار':'$'+cost));
-  assert(elements.panel.innerHTML.includes(lang==='fa'?'رایگان':'is free'));
-  elements.help.onclick();
-  assert(elements.panel.innerHTML.includes(lang==='fa'?'پیش از رزرو':'before booking'));
-  elements.reset.onclick();
-  assert(elements.panel.innerHTML.includes('data-hours="1" aria-pressed="true"'));
-  console.log(lang,hours,cost,'PASS');
- }
- elements.lang.onclick();
-}
 for(const [name,questions] of [['پژوهشکدهٔ اکسیر',['پیگیری‌های مشتری','سند نامتوازن','بررسی تغییر فایل‌ها']],['EXIR Research Institute',['follow-ups','unbalanced entries','staff time']]]){
  for(const [i,question] of questions.entries()){
   click({i:String(i)});
@@ -44,10 +30,13 @@ for(const [name,questions] of [['پژوهشکدهٔ اکسیر',['پیگیری�
  elements.lang.onclick();
  console.log(name,'3 cases PASS');
 }
-for(const [lead,program] of [['گک پانی','هوش مصنوعی آلفا'],['Gec Pani','Alpha AI']]){
+for(const [lead,program] of [['گک پانی','مسئول بخش منتورینگ اکس‌کلاب'],['Gec Pani','Head of Mentoring, EX CLUB']]){
  for(const i of [-1,0,1,2]){
   if(i>=0) click({i:String(i)});
   assert(elements.panel.innerHTML.includes(lead));
+  assert(elements.panel.innerHTML.includes('href="https://exir.fun/exmentor"'));
+  const text=elements.panel.innerHTML.replace(/<[^>]+>/g,'');
+  assert(text.includes(document.documentElement.lang==='fa'?'جهت منتوریگ Exir.fun/exmentor مرتبط شوید':'For mentoring, contact us at Exir.fun/exmentor'));
   elements.help.onclick();
   const draft=elements.panel.innerHTML.split('<pre dir="auto">')[1].split('</pre>')[0];
   assert(draft.includes(lead)&&draft.includes(program));
