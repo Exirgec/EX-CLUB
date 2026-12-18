@@ -1,5 +1,9 @@
 # EX CLUB by EXIR
 
+[Skill addresses and execution evidence · آدرس و محل اجرای مهارت‌ها](directory/README.md)
+
+جهت منتورینگ با [Exir.fun/exmentor](https://exir.fun/exmentor) مرتبط شوید.
+
 
 
 **Don't touch me, just hug me.**
