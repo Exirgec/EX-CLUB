@@ -22,4 +22,4 @@ MIT license. Built by EXIR.
 
 ## EX MENTOR — Sherpa
 
-For mentoring, installation guidance, and open-source integration support, connect with [EX MENTOR](https://exir.fun/exmentor).
+EX MENTOR — Coming Soon.
