@@ -1,0 +1,98 @@
+{
+  "version": "0.1.1",
+  "status": "candidate",
+  "brand": "EXIR",
+  "pilot": "EXIR.BEAUTY",
+  "colors": {
+    "primary": "#542078",
+    "primary_text": "#FFFFFF",
+    "support": "#F58220",
+    "support_text": "#231A2D",
+    "ink": "#231A2D",
+    "surface": "#FFFFFF",
+    "canvas": "#F7F4F9",
+    "muted": "#655B70",
+    "border": "#D9D0E2",
+    "focus": "#542078",
+    "beauty": "#A45CC4"
+  },
+  "space": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 40
+  },
+  "radius": {
+    "control": 8,
+    "card": 16
+  },
+  "font": {
+    "body": "system-ui, sans-serif",
+    "size": 16
+  },
+  "components": [
+    {
+      "id": "button",
+      "en": "Button",
+      "fa": "دکمه",
+      "rule": "One primary action per group; visible focus; native disabled state."
+    },
+    {
+      "id": "input",
+      "en": "Text field",
+      "fa": "فیلد متن",
+      "rule": "Persistent visible label; associate help using aria-describedby."
+    },
+    {
+      "id": "card",
+      "en": "Card",
+      "fa": "کارت",
+      "rule": "Group related content; use semantic headings."
+    },
+    {
+      "id": "status",
+      "en": "Status",
+      "fa": "وضعیت",
+      "rule": "Convey meaning with text, not color alone."
+    },
+    {
+      "id": "disclosure",
+      "en": "Disclosure",
+      "fa": "جزئیات",
+      "rule": "Use native details and summary for keyboard access."
+    }
+  ],
+  "styles": [
+    "Naïve Design",
+    "Grainy Blur",
+    "Computer Vision Aesthetic",
+    "Neo-Brutalism",
+    "Risograph",
+    "Swiss Design",
+    "Retro Futurism",
+    "Bauhaus",
+    "Y2K Aesthetic",
+    "Surreal Collage",
+    "Editorial Minimalism",
+    "Halftone",
+    "Liquid Chrome",
+    "Duotone",
+    "Memphis Design"
+  ],
+  "brand_ratio": {
+    "purple": 60,
+    "white": 30,
+    "orange": 10
+  },
+  "domain_colors": {
+    "FUN": "#542078",
+    "NEWS": "#800080",
+    "BEAUTY": "#A45CC4",
+    "WORLD": "#673AB7",
+    "APP": "#8E44AD",
+    "CAFE": "#B084CC",
+    "CLOUD": "#452060",
+    "ME": "#9966CC"
+  }
+}

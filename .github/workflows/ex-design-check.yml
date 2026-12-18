@@ -1,0 +1,17 @@
+name: EX DESIGN sandbox checks
+on:
+  pull_request:
+    paths:
+      - 'modules/ex_design/**'
+      - '.github/workflows/ex-design-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 modules/ex_design/ex_design.py validate
+      - run: python3 -m unittest discover -s modules/ex_design -v
