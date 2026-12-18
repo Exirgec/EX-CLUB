@@ -34,3 +34,13 @@ for (const lang of ['fa','en']){
  }
  elements.lang.onclick();
 }
+for(const [name,questions] of [['پژوهشکدهٔ اکسیر',['پیگیری‌های مشتری','سند نامتوازن','بررسی تغییر فایل‌ها']],['EXIR Research Institute',['follow-ups','unbalanced entries','staff time']]]){
+ for(const [i,question] of questions.entries()){
+  click({i:String(i)});
+  assert(elements.panel.innerHTML.includes(name));
+  assert(elements.panel.innerHTML.includes(question));
+  elements.reset.onclick();
+ }
+ elements.lang.onclick();
+ console.log(name,'3 cases PASS');
+}
