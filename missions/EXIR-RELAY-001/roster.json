@@ -1,0 +1,120 @@
+{
+  "mission": "EXIR-RELAY-001",
+  "as_of": "2026-12-18",
+  "state": "WAITING_READY",
+  "scope": "Initial nine plus Musi and Gemini per #11. Null means no independent evidence. GPTi interactive connector is not an independent worker.",
+  "recovery": "Recheck installation, then verify scheduler and scoped write independently under #10. Never substitute chair relay.",
+  "cost_limit": 0,
+  "workers": [
+    {
+      "name": "GPTi",
+      "role": "architecture",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Copi",
+      "role": "coding",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Worki",
+      "role": "workflow",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Eighti",
+      "role": "connectivity",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Gogoli",
+      "role": "registry",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Claudi",
+      "role": "step1",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Groki",
+      "role": "audit",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Neoni",
+      "role": "media",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Opri",
+      "role": "case studies",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Musi",
+      "role": "step2",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    },
+    {
+      "name": "Gemini",
+      "role": "alternatives",
+      "state": "unverified",
+      "verified_identity": null,
+      "authorized_worker_scopes": [],
+      "trigger": null,
+      "last_heartbeat_utc": null,
+      "receipt": null
+    }
+  ]
+}
