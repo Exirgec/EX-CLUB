@@ -20,3 +20,17 @@ for(const lang of ['fa','en']){
  }
  elements.lang.onclick();
 }
+for (const lang of ['fa','en']){
+ for (const hours of [1,2,3]){
+  click({hours:String(hours)});
+  const cost=(369*hours).toLocaleString(lang);
+  assert(elements.panel.innerHTML.includes(lang==='fa'?cost+' دلار':'$'+cost));
+  assert(elements.panel.innerHTML.includes(lang==='fa'?'رایگان':'is free'));
+  elements.help.onclick();
+  assert(elements.panel.innerHTML.includes(lang==='fa'?'پیش از رزرو':'before booking'));
+  elements.reset.onclick();
+  assert(elements.panel.innerHTML.includes('data-hours="1" aria-pressed="true"'));
+  console.log(lang,hours,cost,'PASS');
+ }
+ elements.lang.onclick();
+}
