@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ex-club-fish
+    runtime: docker
+    plan: free
+    branch: ex-phoenix
+    dockerfilePath: ./fish/Dockerfile
+    dockerContext: .
+    dockerCommand: python3 -m fish.service --bind 0.0.0.0 --allow-origin https://example.com
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: EX_FISH_TOKEN
+        generateValue: true
