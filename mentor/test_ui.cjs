@@ -45,3 +45,16 @@ for(const [lead,program] of [['گک پانی','مسئول بخش منتورین�
  elements.lang.onclick();
  console.log(lead,'4 drafts PASS');
 }
+
+for(const [lang,live,physical,offline] of [['fa','حضور زنده و آنلاین در باشگاه','فقط برای مدیران انسانی شرکت یا بخش فرانچایز تولید','هنوز متصل نیستند'],['en','Live online club participation','limited to human company managers or the production franchise division','not connected yet']]){
+ assert.equal(document.documentElement.lang,lang);
+ for(const i of [-1,0,1,2]){
+  if(i>=0)click({i:String(i)});
+  assert(elements.panel.innerHTML.includes(live));
+  assert(elements.panel.innerHTML.includes(physical));
+  assert(elements.panel.innerHTML.includes(offline));
+  elements.reset.onclick();
+ }
+ elements.lang.onclick();
+ console.log(lang,'online policy 4 cases PASS');
+}
