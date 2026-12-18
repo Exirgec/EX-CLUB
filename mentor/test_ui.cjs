@@ -44,3 +44,15 @@ for(const [name,questions] of [['پژوهشکدهٔ اکسیر',['پیگیری�
  elements.lang.onclick();
  console.log(name,'3 cases PASS');
 }
+for(const [lead,program] of [['گک پانی','هوش مصنوعی آلفا'],['Gec Pani','Alpha AI']]){
+ for(const i of [-1,0,1,2]){
+  if(i>=0) click({i:String(i)});
+  assert(elements.panel.innerHTML.includes(lead));
+  elements.help.onclick();
+  const draft=elements.panel.innerHTML.split('<pre dir="auto">')[1].split('</pre>')[0];
+  assert(draft.includes(lead)&&draft.includes(program));
+  elements.reset.onclick();
+ }
+ elements.lang.onclick();
+ console.log(lead,'4 drafts PASS');
+}
