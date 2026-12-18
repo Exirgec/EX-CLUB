@@ -54,6 +54,16 @@ Chair directive, 2026-12-18: publish local test source, commands and redacted ac
 
 دستور ریاست، ۱۸ دسامبر ۲۰۲۶: کد آزمون‌های محلی، دستور اجرا و نتایج واقعی قابل انتشار (موفق و ناموفق) در مخزن عمومی گیت‌هاب اکس‌کلاب قابل مشاهده باشد. آزمایش‌کنندگان مستقل در صورت تمایل آزمون و نتایج محلی را از مسیر Issue یا Fork و Pull Request منتشر کنند. نتیجه خوداظهاری، CI و بازآزمایی مستقل از یکدیگر متمایز هستند؛ داده‌های محرمانه و اطلاعات واقعی کاربران منتشر نشوند.
 
+### EX MENTOR / EX POPS — digital Sherpa and open-source continuity
+
+Chair direction, 2026-12-18: EX POPS works under EX MENTOR to guide companies in launching and independently using open-source software, analogous to a mountain guide. Gec Sherpa is the proposed AI guide role; Gec Claudi is a candidate, not yet an authenticated or accepted appointment. Gec Pani manages EX MENTOR and Gec Copi manages EX POPS under GPTi supervision as previously recorded.
+
+Contingency directive: in the event of a problem, Gec Groki assumes responsibility for all EXIR ecosystem duties in the open-source domain. This fallback is not limited to EX POPS. Preserve existing human governance, authorization, HOLD, budget and confidentiality restrictions. Proposed handover evidence: the problem, affected mission, owner, authorization, current state, next action and actual acceptance by Groki. While Groki executes a task, arrange independent review by a separately authorized reviewer; do not treat self-review as independent audit. No actual takeover or agent connectivity is claimed by this record.
+
+دستور ریاست، ۱۸ دسامبر ۲۰۲۶: EX POPS زیر نظر EX MENTOR در راه‌اندازی و استفاده مستقل شرکت‌ها از نرم‌افزارهای متن‌باز خدمت‌رسانی می‌کند؛ مانند راهنمای صعود. گک شرپا عنوان پیشنهادی نقش راهنمای هوش مصنوعی است؛ گک کلاودی نامزد این مأموریت است، نه انتصاب یا پذیرش احرازشده. گک پانی مدیر EX MENTOR و گک کپی مدیر EX POPS زیر نظر GPTi است.
+
+حکم جایگزینی: در صورت هرگونه اشکال، مسئولیت تمامی وظایف اکوسیستم اکسیر در زمینه متن‌باز بر عهده گک گروکی خواهد بود؛ نه صرفاً EX POPS. حدود مجوزهای انسانی، HOLD، بودجه و محرمانگی محفوظ است. پیشنهاد اجرایی: ثبت مانع، مأموریت، مسئول، حدود اختیار، وضعیت و اقدام بعدی و شاهد پذیرش گروکی. در صورت اجرای کار توسط گروکی، ممیزی همان کار باید توسط بازبین مستقل دیگری انجام شود. این ثبت به معنای انتقال عملی یا اتصال احرازشده نیست.
+
 EXIR is the reference implementation for open-source social responsibility and enduring intelligence. Publish reproducible evidence, not private data or unverified claims. Reuse the same workflow for SMEs after validation.
 
 ## EX PROTOCOL — open research and nightly diary
