@@ -16,3 +16,7 @@ python3 -m unittest discover -s fish -p 'test_*.py' -v
 ```
 
 The CLI emits HTTP status, character count and SHA-256 of the extracted text, not the text itself. A non-2xx response fails. Use only public, explicitly authorized origins. This is a local smoke test, not proof of an always-on worker or production approval.
+
+## Shared EX Club interface
+
+Every EX module can import `fish.__main__.execute(url, allowed_origins)` in a local Python runtime after installing Playwright and Chromium. Supply an operator-approved public HTTPS origin; never pass credentials. The function returns a status, character count and content hash. For a real browser smoke test through the Phoenix queue, run `python3 -m fish.pool`. This uses an isolated temporary queue, not the production worker. The public development branch is available without a paid Fish subscription. Production HOLD remains unchanged.
