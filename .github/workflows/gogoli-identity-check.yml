@@ -90,5 +90,5 @@ jobs:
           PY
           npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-receipt.sql >/dev/null
           npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-receipt.sql >/dev/null
-          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-query.sql --json >/tmp/gogoli-result.json
-          python -c 'import json; d=json.load(open("/tmp/gogoli-result.json")); assert d[0]["results"][0]["n"]==1; print("Durable sandbox integration receipt verified; replay deduplicated")'
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --command="$(cat /tmp/gogoli-query.sql)" --json >/tmp/gogoli-result.json
+          python -c 'import json; s=open("/tmp/gogoli-result.json").read(); d=json.loads(s[s.index("["):]); assert d[0]["results"][0]["n"]==1; print("Durable sandbox integration receipt verified; replay deduplicated")'
