@@ -11,3 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 ex_m2m/queue.py
+      - run: python3 -m unittest ex_m2m.test_first_customer -v
+      - run: python3 -m ex_m2m.knowledge
