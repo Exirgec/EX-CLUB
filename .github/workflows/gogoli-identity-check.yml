@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Inspect public identity claims only
         run: |
           python - <<'PY'
@@ -56,6 +57,18 @@ jobs:
                   raise SystemExit(1)
               assert d["documentId"]==i and d["body"]["content"]
               return hashlib.sha256(json.dumps(d["body"],sort_keys=True).encode()).hexdigest()
+          import sys
+          sys.path.insert(0,"pilot")
+          from source_lock import SourceLock
+          class Box:
+              def put(self,key,event):
+                  return key
+          def reader(tenant,topic):
+              hashes=[read(i) for i in ids]
+              return {"reachable":True,"tenant":tenant,"topic":topic,"complete":False,"conflict":False,"source_hashes":hashes}
+          result=SourceLock(reader,Box()).answer("EXIR","active_domains")
+          assert result["status"]=="HOLD_SOURCE" and "value" not in result
+          print("Live registry read passed into existing gate; unstructured authority held; in-memory test receipt only")
           for n,i in enumerate(ids,1):
               assert read(i)==read(i), "Document changed between reads"
               print("Authorized document",n,"read twice; consistent content; no content disclosed")
