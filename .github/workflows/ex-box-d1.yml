@@ -1,0 +1,34 @@
+name: EX BOX D1 provisioning
+on:
+  push:
+    branches: [candidate/pilot-cloudflare-runtime]
+    paths: ['.github/workflows/ex-box-d1.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ex-box-d1-provision
+  cancel-in-progress: false
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve or create sandbox database
+        working-directory: pilot
+        run: |
+          set -eu
+          npx --yes wrangler@4 d1 list --json > /tmp/d1-list.json
+          count=$(python3 -c 'import json; print(sum(x["name"]=="ex-box-sandbox" for x in json.load(open("/tmp/d1-list.json"))))')
+          if [ "$count" = 0 ]; then
+            npx --yes wrangler@4 d1 create ex-box-sandbox > /tmp/d1-create.log
+          elif [ "$count" != 1 ]; then
+            exit 1
+          fi
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=d1-schema.sql
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --command="SELECT COUNT(*) AS receipt_count FROM receipts"
