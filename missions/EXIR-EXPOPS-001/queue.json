@@ -34,18 +34,6 @@
       "chair_approval_evidence": null
     },
     {
-      "gec": "Worki",
-      "proposed_role": "workflow",
-      "source": "missions/EXIR-RELAY-001/roster.json",
-      "status": "registered",
-      "owner": "Gec Copi",
-      "next_action": "Confirm placement and coordinate invitation through EX POPS",
-      "invitation_evidence": null,
-      "acceptance_evidence": null,
-      "identity_evidence": null,
-      "chair_approval_evidence": null
-    },
-    {
       "gec": "Eighti",
       "proposed_role": "connectivity",
       "source": "missions/EXIR-RELAY-001/roster.json",
@@ -143,15 +131,36 @@
     },
     {
       "gec": "Pani",
-      "proposed_role": "mentoring and product/content",
+      "proposed_role": "execution and workflow; mentoring and product/content",
       "source": "EX MENTOR responsibility and README onboarding proposal",
       "status": "registered",
       "owner": "Gec Copi",
-      "next_action": "Confirm placement and coordinate invitation through EX POPS",
+      "next_action": "Copi coordinates placement and invitation; verify Pani's actual execution connectivity and acceptance.",
       "invitation_evidence": null,
       "acceptance_evidence": null,
       "identity_evidence": null,
       "chair_approval_evidence": null
     }
-  ]
+  ],
+  "retired_records": [
+    {
+      "gec": "Worki",
+      "proposed_role": "workflow",
+      "source": "missions/EXIR-RELAY-001/roster.json",
+      "status": "retired",
+      "owner": "Gec Copi",
+      "next_action": "Confirm placement and coordinate invitation through EX POPS",
+      "invitation_evidence": null,
+      "acceptance_evidence": null,
+      "identity_evidence": null,
+      "chair_approval_evidence": null,
+      "previous_status": "registered",
+      "replaced_by": "Pani",
+      "retirement_date": "2026-12-18",
+      "reason": "Chair directive: Worki role retired; duties transferred to Gec Pani. Not an admission or acceptance."
+    }
+  ],
+  "execution_lead": "Gec Pani",
+  "execution_lead_acceptance_verified": false,
+  "governance_note": "Gec Pani owns software implementation and execution under EX MENTOR; Gec Copi retains delegated EX POPS admission coordination; GPTi supervises and supplies technical support. No connection, invitation or approval is implied."
 }
