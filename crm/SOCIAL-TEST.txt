@@ -1,0 +1,19 @@
+test_approval_required (crm.test_social.SocialTest.test_approval_required) ... ok
+test_author_cannot_approve (crm.test_social.SocialTest.test_author_cannot_approve) ... ok
+test_duplicate (crm.test_social.SocialTest.test_duplicate) ... ok
+test_feedback_and_actions (crm.test_social.SocialTest.test_feedback_and_actions) ... ok
+test_hold_and_stop (crm.test_social.SocialTest.test_hold_and_stop) ... ok
+test_real_id_and_wrong_campaign_rejected (crm.test_social.SocialTest.test_real_id_and_wrong_campaign_rejected) ... ok
+test_revision_and_stale_version (crm.test_social.SocialTest.test_revision_and_stale_version) ... ok
+test_samples (crm.test_social.SocialTest.test_samples) ... ok
+test_tenant_isolation (crm.test_social.SocialTest.test_tenant_isolation) ... ok
+test_timezone_required (crm.test_social.SocialTest.test_timezone_required) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.024s
+
+OK
+{"campaign": "DEMO-SOCIAL", "feedback": [{"category": "service", "count": 1, "proposed_action": "Improve service workflow"}], "mode": "SYNTHETIC_ONLY", "posts": [{"caption": "What should customers look for in a quality service?", "channel": "instagram", "id": "DEMO-POST", "planned_at": "2027-01-01T14:00:00+00:00", "state": "planned", "topic": "quality", "version": 1}], "published": false}
+66d11ef9a4382744eff582fa074be33c53e98bc2a6d2817c3f60d6b4178d66af  crm/social.py
+ad7a84f075cc9438962d8d5ffa5d6ba4dd9d2722b60f95f390344d42ac83e7ef  crm/test_social.py
+9c17a333cb1e915e57d2c952b011e6abaeb1e82dbbed00de29639630d822a02a  crm/SOCIAL.md
