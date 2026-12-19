@@ -1,0 +1,35 @@
+name: EX PILOT sandbox deployment
+on:
+  push:
+    branches: [candidate/pilot-cloudflare-runtime]
+    paths: ['.github/workflows/pilot-worker-sandbox-deploy.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ex-pani-test-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install uv
+      - run: python -m unittest discover -s pilot -p 'test_*.py'
+      - working-directory: pilot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
+        run: uv run pywrangler deploy
+      - name: Verify live sandbox and fail-closed readiness
+        run: |
+          set -eu
+          curl -fsS --retry 5 --retry-delay 3 https://ex-pani-test.amirtaghehchian.workers.dev/health | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["service"]=="EX PILOT" and d["mode"]=="sandbox" and d["execution_enabled"] is False; print("Live sandbox verified")'
+          code=$(curl -sS -o /tmp/ready.json -w '%{http_code}' https://ex-pani-test.amirtaghehchian.workers.dev/ready)
+          test "$code" = 503
+          python3 -c 'import json; assert json.load(open("/tmp/ready.json"))["status"]=="HOLD_RECEIPT"; print("Fail-closed verified")'
