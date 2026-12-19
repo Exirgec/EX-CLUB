@@ -1,0 +1,20 @@
+{
+  "base_commit": "0eb2bb56a57fadb1e8c482a8a3f8a63ea2537077",
+  "command": "python -m unittest -v crm.test_beauty_marketing pos.test_store erp.test_beauty_bridge",
+  "cost_incremental": 0,
+  "independent_audit": false,
+  "mission": "EXIR-EXBEAUTY-CLINIMEDIA-001",
+  "mode": "SYNTHETIC_ONLY",
+  "new_tests": 9,
+  "production_release": false,
+  "python": "3.12.16",
+  "sha256": {
+    ".github/workflows/beauty-marketing-ci.yml": "059cfa3b69dd76457bda7129d3cbca2049cd36e535f80c1d090eca7d602a6b62",
+    "crm/BEAUTY-MARKETING.md": "e64e2c73cf6a7ffcc6ba89a59e01480f7adedc7bf38b24094c554dc021d24b33",
+    "crm/beauty_marketing.py": "91cf9862e1768c27ce21816c630eae567601c5a85b17a27d71c692f262ec36e5",
+    "crm/test_beauty_marketing.py": "da954f0defd087e807822a993fa3072d2d497e42f0fe080adf1322b192be8993",
+    "missions/EXIR-EXBEAUTY-CLINIMEDIA-001/test-result.txt": "ed943acefc1a3ff73000621563c93a6bec639fa0ebce7b2c7a905ffbba94bd42"
+  },
+  "tests_failed": 0,
+  "tests_passed": 28
+}

@@ -1,0 +1,15 @@
+name: EX CRM beauty marketing sandbox
+on:
+  push:
+    branches: [feature/ex-crm-beauty-marketing]
+    paths: ['crm/**', 'pos/**', 'erp/**', 'guard/**', 'm2m/**', 'box/**', '.github/workflows/beauty-marketing-ci.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run marketing and POS/ERP regression tests
+        run: python3 -m unittest -v crm.test_beauty_marketing pos.test_store erp.test_beauty_bridge
