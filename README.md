@@ -23,3 +23,10 @@ MIT license. Built by EXIR.
 ## EX MENTOR — Sherpa
 
 EX MENTOR — Coming Soon.
+
+## EX M2M — project management
+
+EX M2M extends the local mission queue with a Persian project dashboard,
+deadlines, dependencies, a 60-minute inactivity trigger, and local evidence
+verification. See [EX M2M installation and limitations](ex_m2m/README.md).
+The dashboard edition is a candidate for review, not a hosted production service.
