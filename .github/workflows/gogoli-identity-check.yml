@@ -73,3 +73,22 @@ jobs:
               assert read(i)==read(i), "Document changed between reads"
               print("Authorized document",n,"read twice; consistent content; no content disclosed")
           PY
+      - name: Persist sandbox integration receipt in EX BOX D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
+        working-directory: pilot
+        run: |
+          set -eu
+          python - <<'PY'
+          import json,hashlib,os
+          key="gogoli-gate-ci:"+os.environ["GITHUB_RUN_ID"]
+          payload=json.dumps({"status":"HOLD_SOURCE","scope":"sandbox","live_registry_read":True,"execution_enabled":False},sort_keys=True,separators=(",",":"))
+          h=hashlib.sha256(payload.encode()).hexdigest()
+          q=lambda s:"'"+s.replace("'","''")+"'"
+          open("/tmp/gogoli-receipt.sql","w").write("INSERT OR IGNORE INTO receipts(job_key,payload,sha256) VALUES("+",".join(map(q,[key,payload,h]))+");")
+          open("/tmp/gogoli-query.sql","w").write("SELECT COUNT(*) AS n FROM receipts WHERE job_key="+q(key)+" AND sha256="+q(h)+" AND payload="+q(payload)+";")
+          PY
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-receipt.sql >/dev/null
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-receipt.sql >/dev/null
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --file=/tmp/gogoli-query.sql --json >/tmp/gogoli-result.json
+          python -c 'import json; d=json.load(open("/tmp/gogoli-result.json")); assert d[0]["results"][0]["n"]==1; print("Durable sandbox integration receipt verified; replay deduplicated")'
