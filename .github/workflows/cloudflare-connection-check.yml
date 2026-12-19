@@ -1,0 +1,22 @@
+name: Cloudflare connection check
+on:
+  push:
+    branches: [candidate/cloudflare-connection-check]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify token without exposing it
+        env:
+          CF_TOKEN: ${{ secrets.CFTOK || secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -eu
+          test -n "$CF_TOKEN" || { echo "Cloudflare secret missing"; exit 1; }
+          curl --silent --show-error --fail --max-time 20 -H "Authorization: Bearer $CF_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("success") and d.get("result",{}).get("status")=="active", "Token verification failed"; print("Cloudflare token active")'
+      - name: Check existing test Worker
+        run: |
+          curl --silent --show-error --fail --max-time 20 https://ex-pani-test.amirtaghehchian.workers.dev -o /dev/null
+          echo "Existing test Worker reachable"
