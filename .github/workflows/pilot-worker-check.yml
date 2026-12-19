@@ -1,0 +1,13 @@
+name: EX PILOT Worker check
+on:
+  push:
+    branches: [candidate/pilot-cloudflare-runtime]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m compileall -q pilot
+      - run: python -m unittest discover -s pilot -p 'test_*.py'
