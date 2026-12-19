@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Verify token without exposing it
         env:
-          CF_TOKEN: ${{ secrets.CFTOK || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_TOKEN: ${{ secrets.CFT0K || secrets.CFTOK || secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -eu
           test -n "$CF_TOKEN" || { echo "Cloudflare secret missing"; exit 1; }
