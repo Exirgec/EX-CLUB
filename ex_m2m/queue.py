@@ -20,8 +20,13 @@ class Queue:
             self.log(id,'ready')
     def log(self,id,event):
         self.db.execute("INSERT INTO audit(mission,event,at) VALUES (?,?,?)",(id,event,now()))
+    def _deny_managed(self,id):
+        if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='m2m_details'").fetchone():
+            if self.db.execute("SELECT 1 FROM m2m_details WHERE id=?",(id,)).fetchone():
+                raise ValueError('managed mission: use the EX M2M dashboard')
     def claim(self,id,agent):
         with self.db:
+            self._deny_managed(id)
             n=self.db.execute("""UPDATE missions SET status='running' WHERE id=? AND agent=? AND status='ready' AND (dependency IS NULL OR dependency IN (SELECT id FROM missions WHERE status='done'))""",(id,agent)).rowcount
             if n!=1: raise ValueError('claim denied')
             self.log(id,'running')
@@ -29,6 +34,7 @@ class Queue:
         payload=json.dumps(result,sort_keys=True,ensure_ascii=False)
         receipt=json.dumps({'result':result,'sha256':hashlib.sha256(payload.encode()).hexdigest()})
         with self.db:
+            self._deny_managed(id)
             n=self.db.execute("UPDATE missions SET status='done',receipt=? WHERE id=? AND agent=? AND status='running'",(receipt,id,agent)).rowcount
             if n!=1: raise ValueError('finish denied')
             self.log(id,'done')

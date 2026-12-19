@@ -1,0 +1,17 @@
+name: EX M2M private dashboard tests
+on:
+  push:
+    branches: [candidate/ex-m2m-dashboard]
+  pull_request:
+    paths: ['ex_m2m/**', '.github/workflows/ex-m2m-dashboard-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest ex_m2m.test_board ex_m2m.test_first_customer ex_m2m.knowledge -v
+      - run: python3 ex_m2m/queue.py
+      - run: node --check ex_m2m/dashboard.js
