@@ -11,6 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Inspect public identity claims only
+        run: |
+          python - <<'PY'
+          import os, urllib.request, json, base64
+          req=urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"],headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          token=json.load(urllib.request.urlopen(req))["value"]
+          part=token.split(".")[1]
+          claims=json.loads(base64.urlsafe_b64decode(part+"="*(-len(part)%4)))
+          print(json.dumps({k:claims.get(k) for k in ("sub","repository","repository_id","repository_owner_id","ref","event_name")}))
+          PY
       - name: Exchange GitHub identity for scoped Google token
         id: auth
         uses: google-github-actions/auth@v2
