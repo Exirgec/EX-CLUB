@@ -1,0 +1,42 @@
+name: EX M2M online public interface
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ex-m2m-online.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ex-m2m-online
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deploy public local-first mission manager
+        run: |
+          set -eu
+          mkdir -p /tmp/ex-m2m-online
+          cd /tmp/ex-m2m-online
+          cat > wrangler.toml <<'EOF'
+          name = "ex-m2m"
+          main = "worker.js"
+          compatibility_date = "2026-12-01"
+          workers_dev = true
+          EOF
+          cat > worker.js <<'EOF'
+          export default {async fetch(request) {
+            if(request.method !== 'GET') return new Response('Method not allowed',{status:405});
+            return new Response(`<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EX M2M</title><style>body{font:16px system-ui;max-width:760px;margin:40px auto;padding:16px}input,button,select{font:inherit;padding:10px;margin:4px}article{border:1px solid #ccc;padding:12px;margin:10px 0}button{cursor:pointer}</style><h1>EX M2M</h1><p>Local-first mission manager. Data stays in this browser. No shared accounts or remote execution.</p><form id="f"><input id="task" required placeholder="Mission"><input id="owner" required placeholder="Owner"><button>Add mission</button></form><section id="list"></section><button id="export">Export JSON</button><p><a href="https://github.com/Exirgec/EX-CLUB/tree/main/ex_m2m">MIT source</a></p><script>
+          const key='ex-m2m-v1';let rows=JSON.parse(localStorage.getItem(key)||'[]');const list=document.getElementById('list');function render(){localStorage.setItem(key,JSON.stringify(rows));list.replaceChildren();for(const r of rows){let a=document.createElement('article');let t=document.createElement('p');t.textContent=r.task+' — '+r.owner+' — '+r.status;a.append(t);let b=document.createElement('button');b.textContent=r.status==='ready'?'Start':r.status==='running'?'Complete':'Completed';b.disabled=r.status==='done';b.onclick=()=>{r.status=r.status==='ready'?'running':'done';r.updated=new Date().toISOString();render()};a.append(b);list.append(a)}}document.getElementById('f').onsubmit=e=>{e.preventDefault();rows.push({id:crypto.randomUUID(),task:document.getElementById('task').value,owner:document.getElementById('owner').value,status:'ready',updated:new Date().toISOString()});e.target.reset();render()};document.getElementById('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.download='ex-m2m.json';a.click();URL.revokeObjectURL(a.href)};render();
+          </script></html>`,{headers:{'content-type':'text/html;charset=UTF-8','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});}};
+          EOF
+          npx --yes wrangler@4 deploy
+          curl --fail --silent https://ex-m2m.amirtaghehchian.workers.dev/ | grep -q 'Local-first mission manager'
