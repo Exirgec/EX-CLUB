@@ -25,11 +25,16 @@ jobs:
       - working-directory: pilot
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
-        run: uv run pywrangler deploy
+        run: |
+          set -eu
+          npx --yes wrangler@4 d1 list --json > /tmp/db.json
+          python -c 'import json; a=[x for x in json.load(open("/tmp/db.json")) if x["name"]=="ex-box-sandbox"]; assert len(a)==1; print("\n[[d1_databases]]\nbinding = \"EX_BOX\"\ndatabase_name = \"ex-box-sandbox\"\ndatabase_id = \""+a[0]["uuid"]+"\"")' >> wrangler.toml
+          uv run pywrangler deploy
       - name: Verify live sandbox and fail-closed readiness
         run: |
           set -eu
           curl -fsS --retry 5 --retry-delay 3 https://ex-pani-test.amirtaghehchian.workers.dev/health | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["service"]=="EX PILOT" and d["mode"]=="sandbox" and d["execution_enabled"] is False; print("Live sandbox verified")'
           code=$(curl -sS -o /tmp/ready.json -w '%{http_code}' https://ex-pani-test.amirtaghehchian.workers.dev/ready)
           test "$code" = 503
-          python3 -c 'import json; assert json.load(open("/tmp/ready.json"))["status"]=="HOLD_RECEIPT"; print("Fail-closed verified")'
+          python3 -c 'import json; assert json.load(open("/tmp/ready.json"))["status"]=="HOLD_REGISTRY"; print("Fail-closed verified")'
+          curl -fsS --retry 5 --retry-delay 3 https://ex-pani-test.amirtaghehchian.workers.dev/storage | python3 -c 'import json,sys; assert json.load(sys.stdin)["status"]=="VERIFIED"; print("Live D1 binding verified")'
