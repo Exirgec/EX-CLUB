@@ -1,0 +1,13 @@
+name: EX M2M relay test
+on:
+  push:
+    branches: [feature/ex-m2m-mvp]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ex_m2m/queue.py
