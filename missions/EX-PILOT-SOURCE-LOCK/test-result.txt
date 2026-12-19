@@ -1,0 +1,26 @@
+test_change_between_reads (pilot.test_source_lock.SourceLockTests.test_change_between_reads) ... ok
+test_conflict_and_incomplete (pilot.test_source_lock.SourceLockTests.test_conflict_and_incomplete) ... ok
+test_connector_failure (pilot.test_source_lock.SourceLockTests.test_connector_failure) ... ok
+test_evidence_and_permission (pilot.test_source_lock.SourceLockTests.test_evidence_and_permission) ... ok
+test_fresh_read_and_derived_count (pilot.test_source_lock.SourceLockTests.test_fresh_read_and_derived_count) ... ok
+test_no_hardcoded_count (pilot.test_source_lock.SourceLockTests.test_no_hardcoded_count) ... ok
+test_no_original_or_amendments (pilot.test_source_lock.SourceLockTests.test_no_original_or_amendments) ... ok
+test_open_draft_and_hold (pilot.test_source_lock.SourceLockTests.test_open_draft_and_hold) ... ok
+test_receipt_failure (pilot.test_source_lock.SourceLockTests.test_receipt_failure) ... ok
+test_receipt_has_no_private_fact (pilot.test_source_lock.SourceLockTests.test_receipt_has_no_private_fact) ... ok
+test_revoked_between_reads (pilot.test_source_lock.SourceLockTests.test_revoked_between_reads) ... ok
+test_scope (pilot.test_source_lock.SourceLockTests.test_scope) ... ok
+test_unavailable_default (pilot.test_source_lock.SourceLockTests.test_unavailable_default) ... ok
+test_approval (pilot.test_gate.PilotTests.test_approval) ... ok
+test_unknown_handler (pilot.test_gate.PilotTests.test_unknown_handler) ... ok
+test_approval (phoenix.test_engine.PhoenixTests.test_approval) ... ok
+test_duplicate (phoenix.test_engine.PhoenixTests.test_duplicate) ... ok
+test_exhaustion (phoenix.test_engine.PhoenixTests.test_exhaustion) ... ok
+test_expiry (phoenix.test_engine.PhoenixTests.test_expiry) ... ok
+test_receipt (phoenix.test_engine.PhoenixTests.test_receipt) ... ok
+test_restart (phoenix.test_engine.PhoenixTests.test_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.020s
+
+OK

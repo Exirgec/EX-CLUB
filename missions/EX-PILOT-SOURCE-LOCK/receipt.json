@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic read-only source lock candidate",
+  "tests_passed": 21,
+  "new_tests": 13,
+  "existing_tests": 8,
+  "tests_failed": 0,
+  "base_commit": "8cbdf81365bfdcd431806297468ce0bedbc38756",
+  "production_release": false,
+  "incremental_cost": 0,
+  "sha256": {
+    "pilot/gate.py": "b437915a60993b61f1b4ca9c3acfe0f6e9bf6eaa3fd6bb07a3033f46b93f17f3",
+    "pilot/source_lock.py": "a9c529ae03c6ba48d7316b8b6ae3c8d9623849e1074a32476ed4956e88445d7f",
+    "pilot/test_source_lock.py": "f515d910184f3aa5e2bc60ee4c8f4ad2f1c4895522f29d890f3d54d5ab543913",
+    "pilot/SOURCE-LOCK.md": "10c18827559be1813a69baa588191713cc06986d093fbe25aae110e0ed2371e4",
+    ".github/workflows/pilot-source-lock-ci.yml": "0175a4bca05a3be470dadf4d7b6541e4d674f03870d1fabdb264f4558d8ce1e2",
+    "missions/EX-PILOT-SOURCE-LOCK/test-result.txt": "30c41cf1c0d7cd70e25158f767a81040463157a0133602f29cfb5dde10d6b3f8"
+  }
+}
