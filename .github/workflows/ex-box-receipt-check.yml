@@ -1,0 +1,26 @@
+name: EX BOX durable receipt check
+on:
+  push:
+    branches: [candidate/pilot-cloudflare-runtime]
+    paths: ['.github/workflows/ex-box-receipt-check.yml']
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CFT0K }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: pilot
+        run: |
+          set -eu
+          hash=$(printf '%s' 'sandbox-storage-probe' | sha256sum | cut -d' ' -f1)
+          sql="INSERT OR IGNORE INTO receipts(job_key,payload,sha256) VALUES ('storage-probe-v1','sandbox-storage-probe','$hash')"
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --command="$sql"
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --command="$sql"
+          npx --yes wrangler@4 d1 execute ex-box-sandbox --remote --json --command="SELECT COUNT(*) AS n FROM receipts WHERE job_key='storage-probe-v1' AND sha256='$hash'" > /tmp/result.json
+          python3 -c 'import json; r=json.load(open("/tmp/result.json")); assert r[0]["results"][0]["n"]==1; print("Durable unique receipt verified")'
