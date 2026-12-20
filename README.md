@@ -23,3 +23,22 @@ MIT license. Built by EXIR.
 ## EX MENTOR — Sherpa
 
 EX MENTOR — Coming Soon.
+
+## EX REAL ESTATE — property marketing skill
+
+[Source module](ex_real_estate.py) — MIT; synthetic-only v0.1 sandbox. Related capability groups: EX Branding (listing and landing-page data), EX CRM (consented demo lead and assigned agent), EX Design (social, print and newsletter draft data), EX Automate (search and map points), EX M2M (follow-up task draft). Outputs are data, not deployed websites or published advertising. No live MLS/IDX feed, outbound communications or production customer processing; feed access requires an authorized adapter and license.
+
+Run local acceptance checks: `python ex_real_estate.py --test`.
+
+Use the existing Conductor interface:
+
+```python
+from ex_club import Conductor
+from ex_real_estate import register_real_estate
+c = Conductor()
+register_real_estate(c)
+print(c.conduct({"mode": "SYNTHETIC_ONLY", "op": "search"}, ["ex-real-estate"]))
+c.close()
+```
+
+The module was checked locally against the repository Conductor with 12 passing tests; not a production deployment or a licensed data integration.
