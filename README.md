@@ -42,3 +42,7 @@ c.close()
 ```
 
 The module was checked locally against the repository Conductor with 12 passing tests; not a production deployment or a licensed data integration.
+
+## EX CLUB — December 19 local integration
+
+[Integrated operations, module mapping, launch commands, and limits](EX-CLUB-2026-12-19.md). [Local acceptance output](EX-CLUB-2026-12-19-tests.txt). 78 selected tests passed locally. This release is a local operator candidate, not a hosted or production-authorized service.
