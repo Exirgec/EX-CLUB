@@ -1,0 +1,20 @@
+test_allow (test_ex_guard_otel.Tests.test_allow) ... ok
+test_gate_exception (test_ex_guard_otel.Tests.test_gate_exception) ... ok
+test_handler_exception (test_ex_guard_otel.Tests.test_handler_exception) ... ok
+test_hold (test_ex_guard_otel.Tests.test_hold) ... ok
+test_invalid_decision (test_ex_guard_otel.Tests.test_invalid_decision) ... ok
+test_metrics (test_ex_guard_otel.Tests.test_metrics) ... ok
+test_prompt_cannot_authorize (test_ex_guard_otel.Tests.test_prompt_cannot_authorize) ... ok
+test_telemetry_privacy (test_ex_guard_otel.Tests.test_telemetry_privacy) ... ok
+test_unauthorized_mode (test_ex_guard_otel.Tests.test_unauthorized_mode) ... ok
+test_otlp_http_protobuf (test_ex_guard_otlp_wire.WireTest.test_otlp_http_protobuf) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.520s
+
+OK
+bce1fd8d027d67a1c1b6cd8fc18cb2be0711e05fa16ab81924be9e4bf97e310b  ex_guard_otel.py
+970e78c9d8d430b425bef3848c9f4da984c9c9480da86ecc9922f4b33c2cd719  test_ex_guard_otel.py
+b84f35a249fdc463cb1c6c571805ebce8a1216fa3011f033f3917c355016c0fc  test_ex_guard_otlp_wire.py
+ee98ca69dc9a1160f65c51b13596d24ff51877fa2a5fcd517420e688a131d3df  requirements-ex-guard.txt
+97a853f046da76797a5bbe1a729f6faaf22e157383b85d4c046bd87cb671089c  ex-guard-collector.yaml
