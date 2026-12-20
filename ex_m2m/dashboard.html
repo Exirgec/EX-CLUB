@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="m2m-token" content="__SESSION_TOKEN__"><title>EX M2M | اکسیر</title>
+<link rel="stylesheet" href="/dashboard.css"><script src="/dashboard.js" defer></script></head>
+<body><header><div class="brand"><span class="logo">EX</span><div><strong>EX M2M</strong><small>مدیریت پروژه اکسیر</small></div></div><span class="mode"><i></i> محیط محلی خصوصی</span></header>
+<main><section class="heading"><div><h1>مأموریت‌ها</h1><p>از واگذاری تا شاهد تحویل، با یک مسئول پاسخگو</p></div><button id="export" class="secondary">خروجی خصوصی JSON</button></section>
+<section class="metrics" id="metrics" aria-label="وضعیت کلی"></section>
+<div class="tools"><label>پروژه <select id="project"><option value="">همه پروژه‌ها</option></select></label><label>جست‌وجو <input id="search" placeholder="عنوان یا مسئول"></label><button id="new" class="primary">+ مأموریت جدید</button></div>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="board" class="board" aria-label="تابلوی مأموریت‌ها"></section>
+<section class="audit"><h2>تاریخچه رخدادها</h2><div id="audit"></div></section>
+<p class="foot">ثبت و بررسی شاهد توسط اپراتور محلی؛ نه تأیید مستقل و نه مجوز بهره‌برداری بیرونی. اطلاعات روی پایگاه داده همین دستگاه می‌ماند.</p></main>
+<dialog id="createDialog"><form id="createForm"><h2>مأموریت جدید</h2><label>عنوان<input name="title" maxlength="240" required></label><div class="two"><label>شناسه پروژه<input name="project" required maxlength="120" placeholder="مثلاً EXIR"></label><label>کلید یکتای کار<input name="job" required maxlength="120" placeholder="مثلاً pilot-check"></label></div><label>مسئول ثابت<input name="owner" value="EX Pilot" required maxlength="120"></label><div class="two"><label>اولویت<select name="priority"><option value="normal">عادی</option><option value="urgent">فوری</option><option value="high">بالا</option><option value="low">پایین</option></select></label><label>موعد<input name="due" type="datetime-local"></label></div><label>وابستگی<select name="dependency" id="dependency"><option value="">بدون وابستگی</option></select></label><div class="actions"><button class="primary">ثبت مأموریت</button><button type="button" data-close="createDialog" class="secondary">انصراف</button></div><p class="error" id="createError"></p></form></dialog>
+<dialog id="actionDialog"><form id="actionForm"><h2 id="actionTitle"></h2><p id="actionHint"></p><label id="reasonField">نوع مانع<select name="reason"><option value="connection">اتصال</option><option value="timeout">توقف زمانی</option><option value="evidence">شاهد</option><option value="quality">کیفیت</option><option value="approval">مجوز</option><option value="other">سایر</option></select></label><label id="evidenceField">مسیر نسبی فایل شاهد<input name="evidence" placeholder="deliverables/result.pdf"></label><div class="actions"><button class="primary">ثبت</button><button type="button" data-close="actionDialog" class="secondary">انصراف</button></div><p class="error" id="actionError"></p></form></dialog>
+</body></html>
