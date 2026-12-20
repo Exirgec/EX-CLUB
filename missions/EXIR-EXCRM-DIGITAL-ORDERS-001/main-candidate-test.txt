@@ -1,0 +1,36 @@
+test_complete (crm.test_digital_orders.DigitalTest.test_complete) ... ok
+test_erase (crm.test_digital_orders.DigitalTest.test_erase) ... ok
+test_invalid_and_duplicate (crm.test_digital_orders.DigitalTest.test_invalid_and_duplicate) ... ok
+test_no_skip (crm.test_digital_orders.DigitalTest.test_no_skip) ... ok
+test_persistence (crm.test_digital_orders.DigitalTest.test_persistence) ... ok
+test_preferences_snapshot (crm.test_digital_orders.DigitalTest.test_preferences_snapshot) ... ok
+test_quality_permission (crm.test_digital_orders.DigitalTest.test_quality_permission) ... ok
+test_replay (crm.test_digital_orders.DigitalTest.test_replay) ... ok
+test_rework (crm.test_digital_orders.DigitalTest.test_rework) ... ok
+test_stop (crm.test_digital_orders.DigitalTest.test_stop) ... ok
+test_tenant_and_role (crm.test_digital_orders.DigitalTest.test_tenant_and_role) ... ok
+test_training_and_actor (crm.test_digital_orders.DigitalTest.test_training_and_actor) ... ok
+test_consent_default_deny_and_withdraw (crm.test_beauty_marketing.MarketingTest.test_consent_default_deny_and_withdraw) ... ok
+test_duplicate_and_orphan_rollback (crm.test_beauty_marketing.MarketingTest.test_duplicate_and_orphan_rollback) ... ok
+test_export_delete_and_persistence (crm.test_beauty_marketing.MarketingTest.test_export_delete_and_persistence) ... ok
+test_m2m_box_and_stop (crm.test_beauty_marketing.MarketingTest.test_m2m_box_and_stop) ... ok
+test_media_and_review_draft_only (crm.test_beauty_marketing.MarketingTest.test_media_and_review_draft_only) ... ok
+test_qualification_and_duplicate_booking (crm.test_beauty_marketing.MarketingTest.test_qualification_and_duplicate_booking) ... ok
+test_real_pos_reconciliation_and_duplicate_attribution (crm.test_beauty_marketing.MarketingTest.test_real_pos_reconciliation_and_duplicate_attribution) ... ok
+test_tenant_and_role_isolation (crm.test_beauty_marketing.MarketingTest.test_tenant_and_role_isolation) ... ok
+test_zero_denominators_and_invalid_inputs (crm.test_beauty_marketing.MarketingTest.test_zero_denominators_and_invalid_inputs) ... ok
+test_approval_required (crm.test_social.SocialTest.test_approval_required) ... ok
+test_author_cannot_approve (crm.test_social.SocialTest.test_author_cannot_approve) ... ok
+test_duplicate (crm.test_social.SocialTest.test_duplicate) ... ok
+test_feedback_and_actions (crm.test_social.SocialTest.test_feedback_and_actions) ... ok
+test_hold_and_stop (crm.test_social.SocialTest.test_hold_and_stop) ... ok
+test_real_id_and_wrong_campaign_rejected (crm.test_social.SocialTest.test_real_id_and_wrong_campaign_rejected) ... ok
+test_revision_and_stale_version (crm.test_social.SocialTest.test_revision_and_stale_version) ... ok
+test_samples (crm.test_social.SocialTest.test_samples) ... ok
+test_tenant_isolation (crm.test_social.SocialTest.test_tenant_isolation) ... ok
+test_timezone_required (crm.test_social.SocialTest.test_timezone_required) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.068s
+
+OK

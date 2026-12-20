@@ -1,0 +1,17 @@
+{
+  "main_base": "5419b54562a4fac4164dffef62f6aa94c5b56529",
+  "feature_source": "3e32159db4826b99a5e3a5338b35df2e61954a36",
+  "local_tests_passed": 31,
+  "new_tests": 12,
+  "regression_tests": 19,
+  "mode": "SYNTHETIC_ONLY",
+  "independent_audit": false,
+  "production": false,
+  "sha256": {
+    "crm/digital_orders.py": "e28c8eda209d0cf03b5aef73375ef07983c5bd7ee82768f608f86777ebb96f91",
+    "crm/test_digital_orders.py": "ad6a1b388365c3722c69a4078b4572d230d5e33b31d4b293cba8673b0b580bd0",
+    "crm/DIGITAL-ORDERS.md": "c77ca4d0e4787312b4e8786c28f79b3a25027d0e8a1174f202ef17c8f82ac980",
+    ".github/workflows/digital-orders-check.yml": "75f81c99a7a50f831ed94aa03452d3a1ad1acd0fa5f33a4d8ed23e9daee69325",
+    "missions/EXIR-EXCRM-DIGITAL-ORDERS-001/main-candidate-test.txt": "b34f1fdba8d595bd4ca95754373f8f1bb2cc56b1542d97b5a411753eeefb754b"
+  }
+}
