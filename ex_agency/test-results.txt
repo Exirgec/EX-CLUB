@@ -1,0 +1,14 @@
+test_circle (test_network.Tests.test_circle) ... ok
+test_consent (test_network.Tests.test_consent) ... ok
+test_decline (test_network.Tests.test_decline) ... ok
+test_duplicate (test_network.Tests.test_duplicate) ... ok
+test_m2m_actual_board (test_network.Tests.test_m2m_actual_board) ... ok
+test_max_nine (test_network.Tests.test_max_nine) ... ok
+test_no_free_text (test_network.Tests.test_no_free_text) ... ok
+test_recipient_and_capacity (test_network.Tests.test_recipient_and_capacity) ... ok
+test_restart (test_network.Tests.test_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+OK
