@@ -1,0 +1,17 @@
+{
+  "base_commit": "2353513f8301ad7a00a3a5f99279061bee401e4c",
+  "mode": "SYNTHETIC_ONLY",
+  "local_tests_passed": 40,
+  "new_tests": 12,
+  "regression_tests": 28,
+  "independent_audit": false,
+  "main_merge": false,
+  "production": false,
+  "sha256": {
+    "crm/digital_orders.py": "e28c8eda209d0cf03b5aef73375ef07983c5bd7ee82768f608f86777ebb96f91",
+    "crm/test_digital_orders.py": "ad6a1b388365c3722c69a4078b4572d230d5e33b31d4b293cba8673b0b580bd0",
+    "crm/DIGITAL-ORDERS.md": "2a8adfcdb9d99dcf544d38ab1b3c0a13c1763060edf10357a3c661d35bff4317",
+    "missions/EXIR-EXCRM-DIGITAL-ORDERS-001/test-result.txt": "752bd790142496c069b3f48a03e134efc8a859e781dea00a190f287a45ebd99b",
+    ".github/workflows/beauty-marketing-ci.yml": "19fd0ae20bb032adb632ca679111589d7cdd40577813d0ac2fade30c177dd4f0"
+  }
+}
