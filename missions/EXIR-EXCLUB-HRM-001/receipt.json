@@ -1,0 +1,61 @@
+{
+  "mission_id": "EXIR-EXCLUB-HRM-001",
+  "version": "0.1.0",
+  "date": "2026-12-17",
+  "mode": "LOCAL_SYNTHETIC_ONLY",
+  "base_branch": "ex-phoenix",
+  "base_commit": "4cde4b44a1095f7b7b6503b001b13ef0da9e2bc5",
+  "python": "3.12.16",
+  "command": "python -m unittest hrm.test_store -v",
+  "returncode": 0,
+  "tests_passed": 10,
+  "test_output": "test_atomic_duplicate_staff (hrm.test_store.HRMTest.test_atomic_duplicate_staff) ... ok\ntest_demo (hrm.test_store.HRMTest.test_demo) ... ok\ntest_four_votes (hrm.test_store.HRMTest.test_four_votes) ... ok\ntest_idempotent_and_conflict (hrm.test_store.HRMTest.test_idempotent_and_conflict) ... ok\ntest_permissions (hrm.test_store.HRMTest.test_permissions) ... ok\ntest_persistence (hrm.test_store.HRMTest.test_persistence) ... ok\ntest_time_and_calculation (hrm.test_store.HRMTest.test_time_and_calculation) ... ok\ntest_unapproved_time (hrm.test_store.HRMTest.test_unapproved_time) ... ok\ntest_validation (hrm.test_store.HRMTest.test_validation) ... ok\ntest_veto (hrm.test_store.HRMTest.test_veto) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.016s\n\nOK\n",
+  "demo": {
+    "mode": "SYNTHETIC_ONLY",
+    "currency": "CAD",
+    "members": [
+      {
+        "member": "DEMO-M1",
+        "kind": "employee",
+        "skill": "research",
+        "club": "gec",
+        "minutes": 120,
+        "gross_estimate_cents": 6000
+      },
+      {
+        "member": "DEMO-M2",
+        "kind": "contractor",
+        "skill": "engineering",
+        "club": "visionary",
+        "minutes": 120,
+        "gross_estimate_cents": 10000
+      },
+      {
+        "member": "DEMO-M3",
+        "kind": "volunteer",
+        "skill": "support",
+        "club": "pop",
+        "minutes": 120,
+        "gross_estimate_cents": 0
+      },
+      {
+        "member": "DEMO-M4",
+        "kind": "agent",
+        "skill": "audit",
+        "club": "gec",
+        "minutes": 120,
+        "gross_estimate_cents": 0
+      }
+    ],
+    "audit_events": 28,
+    "payment_executed": false
+  },
+  "sha256": {
+    "hrm/store.py": "1a97739a2fd5f7ecef2e2f414bf5d38fb18f541e3ff1f85ad1a5a7e6ced64d44",
+    "hrm/test_store.py": "1c97e6f17b14192b25fcfaa87bad8559af6c2adc3ded4284f710aaf7d53d3adf",
+    "hrm/README.md": "beab4141c88acdbadc8b3de882103c5c48e866c6335b0ceed95d110e27c0aefb"
+  },
+  "production_status": "HOLD",
+  "independent_review": "PENDING",
+  "external_cost_usd": 0
+}
