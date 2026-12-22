@@ -1,0 +1,82 @@
+{
+  "mission": "EXIR-EXCLUB-POS-001",
+  "version": "0.1.0",
+  "date": "2026-12-17",
+  "status": "LOCAL_TEST_PASS_SANDBOX_ONLY",
+  "base": "4cde4b44a1095f7b7b6503b001b13ef0da9e2bc5",
+  "python": "3.12.16",
+  "command": "python -m unittest pos.test_store business.test_operations -v",
+  "tests_passed": 12,
+  "test_output": "test_duplicate_sale_and_refund (pos.test_store.TestPOS.test_duplicate_sale_and_refund) ... ok\ntest_invalid_quantity_and_id (pos.test_store.TestPOS.test_invalid_quantity_and_id) ... ok\ntest_overrefund_atomic (pos.test_store.TestPOS.test_overrefund_atomic) ... ok\ntest_oversell_atomic (pos.test_store.TestPOS.test_oversell_atomic) ... ok\ntest_partial_refund_and_price_snapshot (pos.test_store.TestPOS.test_partial_refund_and_price_snapshot) ... ok\ntest_reopen_persistence (pos.test_store.TestPOS.test_reopen_persistence) ... ok\ntest_rounding_conservation (pos.test_store.TestPOS.test_rounding_conservation) ... ok\ntest_sale_tax_stock_report (pos.test_store.TestPOS.test_sale_tax_stock_report) ... ok\ntest_wrong_sale_or_sku (pos.test_store.TestPOS.test_wrong_sale_or_sku) ... ok\ntest_invalid (business.test_operations.OperationsTests.test_invalid) ... ok\ntest_sale (business.test_operations.OperationsTests.test_sale) ... ok\ntest_staff (business.test_operations.OperationsTests.test_staff) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.027s\n\nOK\n",
+  "demo": {
+    "sale": {
+      "id": "DEMO-S1",
+      "kind": "SALE",
+      "pod": "DEMO-A",
+      "original": null,
+      "created_utc": "2026-12-17 23:27:23",
+      "currency": "CAD",
+      "mode": "SYNTHETIC_ONLY",
+      "payment": "SIMULATED",
+      "lines": [
+        {
+          "sku": "DEMO-SOAP",
+          "quantity": 2,
+          "unit_minor": 1000,
+          "tax_bps": 1300,
+          "subtotal_minor": 2000,
+          "tax_minor": 260
+        }
+      ],
+      "subtotal_minor": 2000,
+      "tax_minor": 260,
+      "total_minor": 2260
+    },
+    "refund": {
+      "id": "DEMO-R1",
+      "kind": "REFUND",
+      "pod": "DEMO-A",
+      "original": "DEMO-S1",
+      "created_utc": "2026-12-17 23:27:23",
+      "currency": "CAD",
+      "mode": "SYNTHETIC_ONLY",
+      "payment": "SIMULATED",
+      "lines": [
+        {
+          "sku": "DEMO-SOAP",
+          "quantity": 1,
+          "unit_minor": 1000,
+          "tax_bps": 1300,
+          "subtotal_minor": 1000,
+          "tax_minor": 130
+        }
+      ],
+      "subtotal_minor": 1000,
+      "tax_minor": 130,
+      "total_minor": 1130
+    },
+    "stock_A": 9,
+    "stock_B": 10,
+    "report": {
+      "pod": "DEMO-A",
+      "currency": "CAD",
+      "net_sales_minor": 1000,
+      "net_tax_minor": 130,
+      "net_total_minor": 1130,
+      "erp_preview": {
+        "demo_cash": 1130,
+        "demo_revenue": -1000,
+        "demo_tax_payable": -130
+      }
+    }
+  },
+  "separate_cli_process_smoke": "PASS",
+  "incremental_subscription_cost": 0,
+  "source_sha256": {
+    "pos/README.md": "c236a0c905c3af1c47bc66db20a7dba75ddc116cedf53648ddbc219c237ff269",
+    "pos/__main__.py": "1b678898a0668faf26c29cf855a76619cf82982dbf6d87a306f7307d42f8ebad",
+    "pos/store.py": "7f2216b5c069ff98c1e422c8c2c1eeb2a65fa17b1c2a4eb9b7b3e1b2f9570eb2",
+    "pos/test_store.py": "e9016cfb5eb71adff160b3d451c247006d6a1031806772a8c30159144f9e7dfb"
+  },
+  "approval": "production, real data, payment, merge and deployment HOLD; independent audit and four approvals pending"
+}
